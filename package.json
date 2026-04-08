@@ -11,7 +11,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:apply": "node scripts/apply-migration.mjs",
-    "db:seed": "node scripts/seed-businesses.mjs"
+    "db:seed": "node scripts/seed-businesses.mjs",
+    "db:seed:insight": "node scripts/seed-insight.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.2",
