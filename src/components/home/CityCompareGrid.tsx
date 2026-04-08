@@ -1,97 +1,83 @@
-import Link from "next/link";
-
-import { SectionHeader } from "@/components/layout/SectionHeader";
-import { cities } from "@/lib/constants/cities";
-
-const headers = ["도시", "설립 비용", "사무실 임대", "임대 수익률", "판단 메모"];
+const compareCards = [
+  {
+    name: "호치민",
+    color: "#FF9800",
+    stats: [
+      { label: "한인 수", value: "~100K" },
+      { label: "아파트/㎡", value: "$3,200" },
+      { label: "월 생활비", value: "$1,370" },
+      { label: "법인설립", value: "$3,500" },
+    ],
+  },
+  {
+    name: "하노이",
+    color: "#4CAF50",
+    stats: [
+      { label: "한인 수", value: "~55K" },
+      { label: "아파트/㎡", value: "$2,650" },
+      { label: "월 생활비", value: "$1,180" },
+      { label: "법인설립", value: "$3,100" },
+    ],
+  },
+  {
+    name: "다낭",
+    color: "#2196F3",
+    stats: [
+      { label: "한인 수", value: "~18K" },
+      { label: "아파트/㎡", value: "$2,200" },
+      { label: "월 생활비", value: "$980" },
+      { label: "법인설립", value: "$2,700" },
+    ],
+  },
+  {
+    name: "나트랑",
+    color: "#E91E63",
+    stats: [
+      { label: "한인 수", value: "~9K" },
+      { label: "아파트/㎡", value: "$1,950" },
+      { label: "월 생활비", value: "$930" },
+      { label: "법인설립", value: "$2,500" },
+    ],
+  },
+  {
+    name: "푸꾸옥",
+    color: "#9C27B0",
+    stats: [
+      { label: "한인 수", value: "~6K" },
+      { label: "아파트/㎡", value: "$2,850" },
+      { label: "월 생활비", value: "$1,120" },
+      { label: "법인설립", value: "$2,900" },
+    ],
+  },
+];
 
 export function CityCompareGrid() {
   return (
     <section className="section-shell section-gap">
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-12">
-        <div>
-          <SectionHeader title="도시별 비교" href="/business" className="mb-3" />
-          <p className="max-w-[210px] text-[13px] leading-6 text-[var(--color-gray-600)]">
-            도시별 핵심 지표를 같은 표에 배치해 설명보다 수치가 먼저 보이도록 정리했습니다.
-          </p>
-        </div>
+      <div className="flex items-end justify-between gap-6">
+        <h2>도시별 한눈에 비교</h2>
+      </div>
 
-        <div className="overflow-hidden rounded-[8px] border border-[var(--color-gray-100)] bg-white">
-          <div className="hidden grid-cols-[140px_150px_140px_130px_1fr] gap-4 border-b border-[var(--color-gray-100)] bg-[var(--color-gray-100)] px-5 py-3 md:grid">
-            {headers.map((header) => (
-              <span
-                key={header}
-                className="text-[11px] font-semibold uppercase tracking-[0.5px] text-[var(--color-gray-600)]"
-              >
-                {header}
-              </span>
-            ))}
-          </div>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+        {compareCards.map((city) => (
+          <article key={city.name} className="card-default card-hover overflow-hidden">
+            <div className="h-1" style={{ backgroundColor: city.color }} aria-hidden="true" />
+            <div className="p-6">
+              <h3 className="text-[18px] font-bold text-[var(--color-ink)]">{city.name}</h3>
 
-          <div className="divide-y divide-[var(--color-gray-100)]">
-            {cities.map((city) => (
-              <Link
-                key={city.slug}
-                href={`/city/${city.slug}`}
-                className="grid gap-3 px-5 py-5 transition-colors duration-150 hover:bg-[var(--color-paper)] md:grid-cols-[140px_150px_140px_130px_1fr] md:items-center md:gap-4"
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className="h-3 w-3 rounded-full"
-                    style={{ backgroundColor: city.color }}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-[13px] font-bold text-[var(--color-ink)]">{city.name}</p>
-                    <p className="text-[10px] tracking-[0.2px] text-[var(--color-gray-400)]">
-                      {city.slug}
+              <div className="mt-6 grid gap-4">
+                {city.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-[14px] text-[var(--color-gray-600)]">{stat.label}</p>
+                    <p className="mt-1 font-data text-[24px] font-extrabold text-[var(--color-ink)]">
+                      {stat.value}
                     </p>
                   </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 md:block">
-                  <span className="text-[11px] text-[var(--color-gray-600)] md:hidden">
-                    설립 비용
-                  </span>
-                  <span className="stat-value text-[16px] text-[var(--color-ink)]">
-                    {city.stats[0]?.value}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 md:block">
-                  <span className="text-[11px] text-[var(--color-gray-600)] md:hidden">
-                    사무실 임대
-                  </span>
-                  <span className="stat-value text-[16px] text-[var(--color-ink)]">
-                    {city.stats[1]?.value}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 md:block">
-                  <span className="text-[11px] text-[var(--color-gray-600)] md:hidden">
-                    임대 수익률
-                  </span>
-                  <span className="stat-value text-[16px] text-[var(--color-ink)]">
-                    {city.stats[2]?.value}
-                  </span>
-                </div>
-
-                <p className="text-[12px] leading-5 text-[var(--color-gray-600)]">
-                  {city.summary}
-                </p>
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-100)] bg-[var(--color-paper)] px-5 py-3">
-            <p className="text-[11px] text-[var(--color-gray-600)]">
-              기준값은 홈 화면 요약용 샘플 데이터입니다.
-            </p>
-            <span className="text-[10px] font-medium text-[var(--color-gray-400)]">
-              상세 계산은 시뮬레이터에서 확인
-            </span>
-          </div>
-        </div>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

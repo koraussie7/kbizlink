@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/Hero";
 import { LatestNews } from "@/components/home/LatestNews";
 import { NewsletterCTA } from "@/components/home/NewsletterCTA";
 import { SimulatorCards } from "@/components/home/SimulatorCards";
-import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -27,7 +26,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <CityFilterTabs />
       <CityCompareGrid />
       <SimulatorCards />
       <LatestNews />

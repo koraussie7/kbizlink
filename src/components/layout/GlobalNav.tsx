@@ -22,14 +22,8 @@ const navItems = [
   { href: "/business", label: "법인설립" },
   { href: "/retire", label: "은퇴·이주" },
   { href: "/directory", label: "디렉토리" },
-  { href: "/insight", label: "뉴스·인사이트" },
+  { href: "/insight", label: "뉴스" },
   { href: "/ask", label: "Q&A" },
-];
-
-const tickerItems = [
-  "호치민 설립비 $3.0k-$4.5k",
-  "다낭 임대 수익률 4.2%",
-  "푸꾸옥 개발 선호 높음",
 ];
 
 function isActivePath(pathname: string, href: string) {
@@ -41,35 +35,16 @@ export function GlobalNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[rgba(26,26,46,0.96)] backdrop-blur">
-      <div className="hidden border-b border-white/8 lg:block">
-        <div className="section-shell flex min-h-[34px] items-center justify-between gap-6">
-          <div className="flex items-center gap-3 text-[10px] text-white/54">
-            <span className="font-data font-semibold tracking-[0.2px] text-white/66">
-              2026.04.09 기준
-            </span>
-            <span className="h-1 w-1 rounded-full bg-white/28" />
-            <span>시장 브리프</span>
-          </div>
-
-          <div className="flex items-center gap-5 overflow-hidden text-[10px] text-white/54">
-            {tickerItems.map((item) => (
-              <span key={item} className="whitespace-nowrap">
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="section-shell flex min-h-[72px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-gray-100)] bg-white">
+      <div className="section-shell flex min-h-16 items-center justify-between gap-6">
         <Link href="/" className="shrink-0">
-          <span className="font-data text-[20px] font-extrabold tracking-[-0.4px] text-white">
-            K<span className="text-[var(--color-primary)]">Biz</span>Link
+          <span className="font-data text-[24px] font-extrabold tracking-[-0.5px]">
+            <span className="text-[var(--color-primary)]">KBiz</span>
+            <span className="text-[var(--color-ink)]">Link</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => {
             const active = isActivePath(pathname, item.href);
 
@@ -78,8 +53,8 @@ export function GlobalNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "border-b border-transparent pb-[3px] text-[12px] font-medium leading-none text-white/70 transition-colors duration-150 hover:text-white",
-                  active && "border-[var(--color-primary)] text-white",
+                  "text-[15px] font-medium text-[var(--color-gray-600)] transition-colors duration-150 hover:text-[var(--color-ink)]",
+                  active && "text-[var(--color-ink)]",
                 )}
               >
                 {item.label}
@@ -88,15 +63,12 @@ export function GlobalNav() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <Link
-            href="/ask"
-            className="text-[12px] font-medium text-white/72 transition-colors duration-150 hover:text-white"
-          >
-            질문 보기
-          </Link>
-          <Button asChild variant="cta">
-            <Link href="/directory">업체 등록</Link>
+        <div className="hidden items-center gap-3 lg:flex">
+          <Button asChild variant="outline">
+            <Link href="/admin/questions">로그인</Link>
+          </Button>
+          <Button asChild variant="primary">
+            <Link href="/directory">업체등록</Link>
           </Button>
         </div>
 
@@ -109,21 +81,11 @@ export function GlobalNav() {
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
-                <SheetTitle className="font-data text-[20px] font-extrabold tracking-[-0.4px] text-white">
-                  K<span className="text-[var(--color-primary)]">Biz</span>Link
+                <SheetTitle className="font-data text-[24px] font-extrabold tracking-[-0.5px] text-[var(--color-ink)]">
+                  <span className="text-[var(--color-primary)]">KBiz</span>
+                  <span className="text-[var(--color-ink)]">Link</span>
                 </SheetTitle>
               </SheetHeader>
-
-              <div className="mb-6 rounded-[8px] border border-white/10 bg-white/6 p-4">
-                <p className="text-[10px] font-semibold text-white/56">시장 브리프</p>
-                <div className="mt-3 space-y-2">
-                  {tickerItems.map((item) => (
-                    <p key={item} className="text-[11px] text-white/78">
-                      {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
 
               <div className="flex flex-1 flex-col gap-2">
                 {navItems.map((item) => {
@@ -134,8 +96,8 @@ export function GlobalNav() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "rounded-[4px] px-3 py-3 text-[13px] font-medium text-white/72 transition-colors duration-150 hover:bg-white/8 hover:text-white",
-                          active && "bg-white/10 text-white",
+                          "rounded-[4px] px-3 py-3 text-[15px] font-medium text-[var(--color-gray-600)] transition-colors duration-150 hover:bg-[var(--color-gray-100)] hover:text-[var(--color-ink)]",
+                          active && "bg-[var(--color-gray-100)] text-[var(--color-ink)]",
                         )}
                         onClick={() => setOpen(false)}
                       >
@@ -146,19 +108,15 @@ export function GlobalNav() {
                 })}
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5">
-                <SheetClose asChild>
-                  <Link
-                    href="/ask"
-                    className="text-[12px] font-medium text-white/78 transition-colors duration-150 hover:text-white"
-                    onClick={() => setOpen(false)}
-                  >
-                    질문 보기
+              <div className="mt-6 flex flex-col gap-3 border-t border-[var(--color-gray-100)] pt-5">
+                <Button asChild variant="outline">
+                  <Link href="/admin/questions" onClick={() => setOpen(false)}>
+                    로그인
                   </Link>
-                </SheetClose>
-                <Button asChild variant="cta">
+                </Button>
+                <Button asChild variant="primary">
                   <Link href="/directory" onClick={() => setOpen(false)}>
-                    업체 등록
+                    업체등록
                   </Link>
                 </Button>
               </div>
