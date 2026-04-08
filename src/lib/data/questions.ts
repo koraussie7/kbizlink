@@ -14,6 +14,26 @@ export const fallbackQuestions: QuestionSummary[] = [
     latestAnswer:
       "법인 형태와 업종 허가 범위에 따라 차이가 있지만 초기 등록비와 첫 분기 운영비를 함께 보는 방식이 일반적입니다.",
     createdAt: new Date("2026-04-05T09:00:00+09:00"),
+    answers: [
+      {
+        id: "question-1-answer-1",
+        content:
+          "법인 형태와 업종 허가 범위에 따라 차이가 있지만 초기 등록비와 첫 분기 운영비를 함께 보는 방식이 일반적입니다.",
+        isAi: true,
+        isExpert: false,
+        upvotes: 0,
+        createdAt: new Date("2026-04-05T10:00:00+09:00"),
+      },
+      {
+        id: "question-1-answer-2",
+        content:
+          "실행 예산을 잡을 때는 등록비만 보지 말고 임차보증금, 회계, 첫 채용비까지 묶어서 판단하는 편이 안전합니다.",
+        isAi: false,
+        isExpert: true,
+        upvotes: 3,
+        createdAt: new Date("2026-04-05T13:30:00+09:00"),
+      },
+    ],
   },
   {
     id: "question-2",
@@ -24,10 +44,30 @@ export const fallbackQuestions: QuestionSummary[] = [
     cities: ["danang"],
     status: "expert_verified",
     viewCount: 126,
-    answerCount: 3,
+    answerCount: 2,
     latestAnswer:
       "단기 운영은 관리비와 수수료 차감 후 순수익률 기준으로 판단해야 하며 성수기·비수기 편차를 함께 봐야 합니다.",
     createdAt: new Date("2026-04-04T14:30:00+09:00"),
+    answers: [
+      {
+        id: "question-2-answer-1",
+        content:
+          "표면 수익률보다 실운영 기준 수익률을 먼저 계산해야 합니다. 관리 대행 수수료와 공실 기간이 핵심 변수입니다.",
+        isAi: true,
+        isExpert: false,
+        upvotes: 0,
+        createdAt: new Date("2026-04-04T15:00:00+09:00"),
+      },
+      {
+        id: "question-2-answer-2",
+        content:
+          "단기 운영은 관리비와 수수료 차감 후 순수익률 기준으로 판단해야 하며 성수기·비수기 편차를 함께 봐야 합니다.",
+        isAi: false,
+        isExpert: true,
+        upvotes: 5,
+        createdAt: new Date("2026-04-04T18:20:00+09:00"),
+      },
+    ],
   },
   {
     id: "question-3",
@@ -40,5 +80,6 @@ export const fallbackQuestions: QuestionSummary[] = [
     viewCount: 88,
     answerCount: 0,
     createdAt: new Date("2026-04-03T11:15:00+09:00"),
+    answers: [],
   },
 ];

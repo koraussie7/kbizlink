@@ -13,7 +13,7 @@ export function QuestionList({ items }: QuestionListProps) {
           아직 등록된 질문이 없습니다.
         </h3>
         <p className="mt-3 text-[13px] leading-6 text-[var(--color-gray-600)]">
-          첫 질문을 남기면 Q&A 운영 흐름과 추천 파트너 연결을 바로 테스트할 수 있습니다.
+          첫 질문을 남기면 Q&A 운영 흐름과 답변 작성 기능을 바로 테스트할 수 있습니다.
         </p>
       </div>
     );

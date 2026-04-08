@@ -1,10 +1,10 @@
 import { desc, eq } from "drizzle-orm";
 
 import { fallbackQuestions } from "@/lib/data/questions";
+import type { CitySlug } from "@/lib/constants/cities";
 import { getDb, hasDatabaseUrl } from "@/lib/db/client";
 import { answersTable, questionsTable } from "@/lib/db/schema";
-import type { CitySlug } from "@/lib/constants/cities";
-import type { QuestionStatus, QuestionSummary } from "@/types/qa";
+import type { AnswerSummary, QuestionStatus, QuestionSummary } from "@/types/qa";
 
 export interface CreateQuestionInput {
   title: string;
@@ -13,10 +13,26 @@ export interface CreateQuestionInput {
   cities: CitySlug[];
 }
 
+export interface CreateAnswerInput {
+  questionId: string;
+  content: string;
+  authorType: "ai" | "expert";
+}
+
+function mapAnswerRow(row: typeof answersTable.$inferSelect): AnswerSummary {
+  return {
+    id: row.id,
+    content: row.content,
+    isAi: Boolean(row.isAi),
+    isExpert: Boolean(row.isExpert),
+    upvotes: row.upvotes ?? 0,
+    createdAt: row.createdAt ?? null,
+  };
+}
+
 function mapQuestionRow(
   row: typeof questionsTable.$inferSelect,
-  answerCount: number,
-  latestAnswer?: string,
+  answers: AnswerSummary[],
 ): QuestionSummary {
   return {
     id: row.id,
@@ -26,9 +42,10 @@ function mapQuestionRow(
     cities: (row.cities as CitySlug[] | null) ?? [],
     status: (row.status as QuestionStatus) ?? "open",
     viewCount: row.viewCount ?? 0,
-    answerCount,
-    latestAnswer,
+    answerCount: answers.length,
+    latestAnswer: answers[0]?.content,
     createdAt: row.createdAt ?? null,
+    answers,
   };
 }
 
@@ -48,31 +65,19 @@ export async function getQuestions(): Promise<QuestionSummary[]> {
       return fallbackQuestions;
     }
 
-    const answerCountMap = new Map<string, number>();
-    const latestAnswerMap = new Map<string, string>();
+    const answerMap = new Map<string, AnswerSummary[]>();
 
     for (const answer of answerRows) {
       if (!answer.questionId) {
         continue;
       }
 
-      answerCountMap.set(
-        answer.questionId,
-        (answerCountMap.get(answer.questionId) ?? 0) + 1,
-      );
-
-      if (!latestAnswerMap.has(answer.questionId)) {
-        latestAnswerMap.set(answer.questionId, answer.content);
-      }
+      const existing = answerMap.get(answer.questionId) ?? [];
+      existing.push(mapAnswerRow(answer));
+      answerMap.set(answer.questionId, existing);
     }
 
-    return questionRows.map((row) =>
-      mapQuestionRow(
-        row,
-        answerCountMap.get(row.id) ?? 0,
-        latestAnswerMap.get(row.id),
-      ),
-    );
+    return questionRows.map((row) => mapQuestionRow(row, answerMap.get(row.id) ?? []));
   } catch (error) {
     console.error("Failed to load questions.", error);
     return fallbackQuestions;
@@ -88,6 +93,24 @@ export async function createQuestion(input: CreateQuestionInput) {
     category: input.category,
     cities: input.cities,
   });
+}
+
+export async function createAnswer(input: CreateAnswerInput) {
+  const db = getDb();
+  const nextStatus: QuestionStatus =
+    input.authorType === "expert" ? "expert_verified" : "ai_answered";
+
+  await db.insert(answersTable).values({
+    questionId: input.questionId,
+    content: input.content,
+    isAi: input.authorType === "ai",
+    isExpert: input.authorType === "expert",
+  });
+
+  await db
+    .update(questionsTable)
+    .set({ status: nextStatus })
+    .where(eq(questionsTable.id, input.questionId));
 }
 
 export async function updateQuestionStatus(

@@ -9,6 +9,15 @@ export type QuestionCategory =
 
 export type QuestionStatus = "open" | "ai_answered" | "expert_verified";
 
+export interface AnswerSummary {
+  id: string;
+  content: string;
+  isAi: boolean;
+  isExpert: boolean;
+  upvotes: number;
+  createdAt: Date | null;
+}
+
 export interface QuestionSummary {
   id: string;
   title: string;
@@ -20,4 +29,5 @@ export interface QuestionSummary {
   answerCount: number;
   latestAnswer?: string;
   createdAt: Date | null;
+  answers: AnswerSummary[];
 }
