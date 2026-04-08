@@ -1,7 +1,13 @@
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 
 import { getDb, hasDatabaseUrl } from "@/lib/db/client";
 import { businessSubmissionsTable } from "@/lib/db/schema";
+
+export type BusinessSubmissionStatus =
+  | "new"
+  | "reviewing"
+  | "approved"
+  | "rejected";
 
 export interface CreateBusinessSubmissionInput {
   companyName: string;
@@ -24,7 +30,7 @@ export interface BusinessSubmissionItem {
   phone?: string;
   website?: string;
   message?: string;
-  status: string;
+  status: BusinessSubmissionStatus;
   createdAt: Date | null;
 }
 
@@ -41,7 +47,7 @@ function mapSubmissionRow(
     phone: row.phone ?? undefined,
     website: row.website ?? undefined,
     message: row.message ?? undefined,
-    status: row.status ?? "new",
+    status: (row.status as BusinessSubmissionStatus) ?? "new",
     createdAt: row.createdAt ?? null,
   };
 }
@@ -80,4 +86,16 @@ export async function getBusinessSubmissions(): Promise<BusinessSubmissionItem[]
     console.error("Failed to load business submissions.", error);
     return [];
   }
+}
+
+export async function updateBusinessSubmissionStatus(
+  id: string,
+  status: BusinessSubmissionStatus,
+) {
+  const db = getDb();
+
+  await db
+    .update(businessSubmissionsTable)
+    .set({ status })
+    .where(eq(businessSubmissionsTable.id, id));
 }
