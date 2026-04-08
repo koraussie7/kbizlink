@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ListingGrid } from "@/components/directory/ListingGrid";
 import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
 import { getCityBySlug, cities } from "@/lib/constants/cities";
+import { getBusinessesByCity } from "@/lib/data/businesses";
 
 interface CityPageProps {
   params: {
@@ -33,6 +35,8 @@ export default function CityPage({ params }: CityPageProps) {
   if (!city) {
     notFound();
   }
+
+  const localBusinesses = getBusinessesByCity(city.slug).slice(0, 3);
 
   return (
     <>
@@ -69,6 +73,16 @@ export default function CityPage({ params }: CityPageProps) {
               <li>도시별 상세 계산은 Phase 2 시뮬레이터와 연결해 검토할 수 있습니다.</li>
             </ul>
           </aside>
+        </div>
+
+        <div className="mt-10">
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <h2>{city.name} 추천 파트너</h2>
+            <span className="text-[11px] text-[var(--color-gray-600)]">
+              Phase 3 디렉토리 연동
+            </span>
+          </div>
+          <ListingGrid items={localBusinesses} />
         </div>
       </section>
     </>
