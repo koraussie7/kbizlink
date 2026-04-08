@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:apply": "node scripts/apply-migration.mjs",
+    "db:seed": "node scripts/seed-businesses.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.2",

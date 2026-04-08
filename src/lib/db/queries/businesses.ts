@@ -36,6 +36,10 @@ export async function getBusinessListings(): Promise<BusinessListing[]> {
     const db = getDb();
     const rows = await db.select().from(businessesTable);
 
+    if (rows.length === 0) {
+      return fallbackBusinesses;
+    }
+
     return rows.map(mapBusinessRow);
   } catch (error) {
     console.error("Failed to load businesses from database, using fallback data.", error);
