@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
 import { getCityBySlug, cities } from "@/lib/constants/cities";
 
 interface CityPageProps {
@@ -22,7 +23,7 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
 
   return {
     title: `${city.name} 비즈니스 가이드`,
-    description: `${city.name} 법인설립, 부동산, 생활 정보를 준비 중입니다.`,
+    description: `${city.name} 법인설립, 부동산, 생활비 핵심 지표를 정리한 도시 허브 페이지`,
   };
 }
 
@@ -34,27 +35,42 @@ export default function CityPage({ params }: CityPageProps) {
   }
 
   return (
-    <section className="section-shell section-gap">
-      <div className="max-w-[760px]">
-        <p className="text-[11px] font-semibold tracking-[0.2px] text-[var(--color-gray-600)]">
-          도시 허브
-        </p>
-        <h1 className="mt-3">{city.name}</h1>
-        <p className="mt-4 text-[13px] leading-6 text-[var(--color-gray-600)]">
-          {city.summary}
-        </p>
-      </div>
+    <>
+      <CityFilterTabs activeCity={city.slug} />
 
-      <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {city.stats.map((stat) => (
-          <div key={stat.label} className="card-default p-5">
-            <p className="text-[11px] text-[var(--color-gray-600)]">{stat.label}</p>
-            <p className="font-data mt-2 text-[20px] font-extrabold text-[var(--color-ink)]">
-              {stat.value}
+      <section className="section-shell section-gap">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.2px] text-[var(--color-gray-600)]">
+              도시 허브
             </p>
+            <h1 className="mt-3">{city.name}</h1>
+            <p className="mt-4 max-w-[760px] text-[13px] leading-6 text-[var(--color-gray-600)]">
+              {city.summary}
+            </p>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {city.stats.map((stat) => (
+                <div key={stat.label} className="card-default p-5">
+                  <p className="text-[11px] text-[var(--color-gray-600)]">{stat.label}</p>
+                  <p className="font-data mt-2 text-[20px] font-extrabold text-[var(--color-ink)]">
+                    {stat.value}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
-    </section>
+
+          <aside className="card-default h-fit p-5">
+            <p className="text-[11px] font-semibold text-[var(--color-primary)]">빠른 판단</p>
+            <ul className="mt-3 grid gap-3 text-[13px] leading-6 text-[var(--color-gray-600)]">
+              <li>{city.name}은 비교 지표를 먼저 본 뒤 세부 페이지로 들어가기에 적합합니다.</li>
+              <li>법인설립, 부동산, 생활비 세 가지 축을 같이 비교해야 판단이 정확해집니다.</li>
+              <li>도시별 상세 계산은 Phase 2 시뮬레이터와 연결해 검토할 수 있습니다.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </>
   );
 }
