@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+
+import { CityCompareGrid } from "@/components/home/CityCompareGrid";
+import { Hero } from "@/components/home/Hero";
+import { LatestNews } from "@/components/home/LatestNews";
+import { NewsletterCTA } from "@/components/home/NewsletterCTA";
+import { SimulatorCards } from "@/components/home/SimulatorCards";
+import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
+
+export const metadata: Metadata = {
+  title: "KBizLink - 베트남 비즈니스 의사결정 플랫폼",
+  description:
+    "법인설립, 부동산, 비자, 은퇴 준비를 도시별 데이터와 시뮬레이터로 비교합니다.",
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <CityFilterTabs />
+      <CityCompareGrid />
+      <SimulatorCards />
+      <LatestNews />
+      <NewsletterCTA />
+    </>
+  );
+}

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KBizLink.com — Wireframe v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f8f7f4;
+    --accent: #0066cc;
+    --accent2: #e63946;
+    --gray1: #f0efec;
+    --gray2: #d4d3cf;
+    --gray3: #999;
+    --gray4: #666;
+    --wire: #c8c7c3;
+    --wire-fill: #e8e7e3;
+    --green: #2d936c;
+    --orange: #f4a261;
+    --blue-light: #e8f0fe;
+    --radius: 6px;
+    --red-light: #fce4ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+    background: #e4e3df;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .top-bar {
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-bar h1 { font-family: 'Plus Jakarta Sans'; font-size: 15px; font-weight: 700; }
+  .top-bar h1 span { color: var(--accent); }
+  .top-bar .badges { display: flex; gap: 8px; }
+  .top-bar .badge {
+    font-size: 11px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .top-bar .badge.changed {
+    background: var(--accent2);
+  }
+
+  .layout { display: flex; min-height: calc(100vh - 48px); }
+
+  .sidebar {
+    width: 270px;
+    background: var(--paper);
+    border-right: 1px solid var(--gray2);
+    padding: 24px 0;
+    flex-shrink: 0;
+    overflow-y: auto;
+    position: sticky;
+    top: 48px;
+    height: calc(100vh - 48px);
+  }
+  .sidebar-section { padding: 0 20px; margin-bottom: 24px; }
+  .sidebar-section h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray3);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .sidebar-item {
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+  .sidebar-item:hover { background: var(--gray1); color: var(--ink); }
+  .sidebar-item.active { background: var(--accent); color: #fff; }
+  .sidebar-item .icon { width: 20px; text-align: center; font-size: 15px; }
+  .sidebar-item .tag {
+    margin-left: auto;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .sidebar-item .tag.mvp { background: var(--green); color: #fff; }
+  .sidebar-item .tag.v2 { background: var(--orange); color: #fff; }
+  .sidebar-item .tag.changed { background: var(--accent2); color: #fff; }
+
+  .main { flex: 1; padding: 32px; overflow-y: auto; }
+  .page-header { margin-bottom: 28px; }
+  .page-header h2 { font-family: 'Plus Jakarta Sans'; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .page-header p { font-size: 13px; color: var(--gray4); line-height: 1.5; }
+
+  .wire-canvas {
+    background: #fff;
+    border: 1px solid var(--gray2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .browser-chrome {
+    background: var(--gray1);
+    border-bottom: 1px solid var(--gray2);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--gray2); }
+  .browser-url {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--gray2);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--gray3);
+    font-family: 'Plus Jakarta Sans', monospace;
+  }
+
+  .wire-nav {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--gray1);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wire-logo {
+    font-family: 'Plus Jakarta Sans';
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+    margin-right: 24px;
+  }
+  .wire-logo span { color: var(--ink); }
+  .wire-nav-item { font-size: 12px; padding: 6px 12px; border-radius: 4px; color: var(--gray4); font-weight: 500; }
+  .wire-nav-item.highlight { background: var(--accent); color: #fff; }
+  .wire-nav-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .wire-btn { font-size: 11px; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--gray2); background: #fff; color: var(--gray4); font-weight: 600; cursor: pointer; }
+  .wire-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .wire-btn.cta { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .wire-btn.city { background: #fff; border: 2px solid var(--accent); color: var(--accent); }
+  .wire-btn.city.active-city { background: var(--accent); color: #fff; }
+
+  .wire-body { padding: 0; }
+
+  /* Hero v2 */
+  .wire-hero-v2 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 48px 40px 32px;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .wire-hero-v2::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .wire-hero-v2 * { position: relative; z-index: 1; }
+  .wire-hero-v2 h1 {
+    font-family: 'Plus Jakarta Sans';
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .wire-hero-v2 .subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .wire-hero-v2 .cities {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .wire-hero-v2 .city-chip {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .wire-hero-v2 .city-chip:hover,
+  .wire-hero-v2 .city-chip.active {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .wire-hero-v2 .search-bar {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .wire-hero-v2 .search-bar input {
+    flex: 1; border: 0; background: transparent;
+    padding: 12px 16px; color: #fff; font-size: 13px; outline: none;
+  }
+  .wire-hero-v2 .search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+  .wire-hero-v2 .search-bar button {
+    background: var(--accent); border: 0; color: #fff;
+    padding: 12px 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .wire-hero-v2 .trust-line {
+    margin-top: 16px;
+    font-size: 11px;
+    opacity: 0.5;
+  }
+
+  /* Grids */
+  .wire-grid { display: grid; gap: 16px; padding: 24px; }
+  .wire-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .wire-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .wire-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .wire-grid.cols-5 { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; }
+  .wire-grid.cols-sidebar { grid-template-columns: 280px 1fr; }
+
+  .wire-card {
+    background: #fff;
+    border: 1px solid var(--gray1);
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .wire-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .wire-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .wire-card p { font-size: 11px; color: var(--gray3); line-height: 1.5; }
+  .wire-card .card-icon { font-size: 24px; margin-bottom: 10px; }
+
+  .wire-section-header {
+    padding: 24px 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wire-section-header h3 { font-size: 16px; font-weight: 700; }
+  .wire-section-header a { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  .wire-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .wire-table th {
+    background: var(--gray1); padding: 10px 14px; text-align: left;
+    font-weight: 600; font-size: 11px; color: var(--gray4);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .wire-table td { padding: 12px 14px; border-bottom: 1px solid var(--gray1); color: var(--gray4); }
+
+  .wire-input-group { margin-bottom: 14px; }
+  .wire-input-group label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 4px; color: var(--gray4); }
+  .wire-input { width: 100%; padding: 8px 12px; border: 1px solid var(--gray2); border-radius: 4px; font-size: 12px; background: var(--gray1); }
+  .wire-select { width: 100%; padding: 8px 12px; border: 1px solid var(--gray2); border-radius: 4px; font-size: 12px; background: var(--gray1); }
+
+  .wire-result-box {
+    background: var(--blue-light); border: 1px solid #b8d4fe;
+    border-radius: 8px; padding: 20px;
+  }
+  .wire-result-box h4 { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+  .wire-result-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12px; border-bottom: 1px solid rgba(0,102,204,0.1); }
+  .wire-result-row:last-child { border: 0; }
+  .wire-result-row .val { font-weight: 700; color: var(--ink); }
+
+  .annotation {
+    background: #fffde7; border-left: 3px solid var(--orange);
+    padding: 10px 14px; margin: 16px 24px; font-size: 11px;
+    color: #5d4037; border-radius: 0 6px 6px 0; line-height: 1.5;
+  }
+  .annotation strong { color: var(--accent2); }
+  .annotation.changed {
+    background: #fce4ec; border-left-color: var(--accent2);
+  }
+  .annotation.wp {
+    background: #e8f5e9; border-left-color: var(--green);
+    color: #1b5e20;
+  }
+  .annotation.wp strong { color: var(--green); }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; padding: 16px 24px; background: #fafaf8;
+  }
+  .stat-item {
+    text-align: center; padding: 12px; background: #fff;
+    border-radius: 6px; border: 1px solid var(--gray1);
+  }
+  .stat-item .num { font-family: 'Plus Jakarta Sans'; font-size: 20px; font-weight: 800; color: var(--accent); }
+  .stat-item .label { font-size: 10px; color: var(--gray3); margin-top: 2px; }
+
+  .newsletter-bar {
+    background: linear-gradient(135deg, var(--accent) 0%, #004999 100%);
+    padding: 20px 24px; display: flex; align-items: center;
+    justify-content: space-between; color: #fff;
+  }
+  .newsletter-bar h4 { font-size: 14px; font-weight: 700; }
+  .newsletter-bar p { font-size: 11px; opacity: 0.7; }
+  .newsletter-bar .nl-form { display: flex; gap: 8px; }
+  .newsletter-bar input { padding: 8px 14px; border: 0; border-radius: 4px; font-size: 12px; width: 220px; }
+
+  .revenue-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; padding: 3px 8px; border-radius: 3px;
+    font-weight: 700; background: var(--red-light); color: var(--accent2); margin-top: 8px;
+  }
+  .revenue-panel {
+    background: #fff9f0; border: 1px solid #ffe0b2;
+    border-radius: 8px; padding: 20px; margin: 16px 24px;
+  }
+  .revenue-panel h4 {
+    font-size: 13px; font-weight: 700; color: #e65100;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .revenue-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid #fff3e0; font-size: 12px;
+  }
+  .revenue-item:last-child { border: 0; }
+  .revenue-item .amount { font-weight: 700; color: #e65100; }
+
+  .dir-card {
+    display: flex; gap: 14px; padding: 16px; background: #fff;
+    border: 1px solid var(--gray1); border-radius: 8px; margin-bottom: 12px;
+  }
+  .dir-card .avatar {
+    width: 48px; height: 48px; background: var(--wire-fill);
+    border: 1.5px dashed var(--wire); border-radius: 8px;
+    flex-shrink: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 18px;
+  }
+  .dir-card .info h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .dir-card .info p { font-size: 11px; color: var(--gray3); }
+  .dir-card .info .tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .dir-card .info .tags span {
+    font-size: 10px; padding: 2px 8px; background: var(--gray1);
+    border-radius: 3px; color: var(--gray4); font-weight: 500;
+  }
+  .dir-card .info .tags span.premium { background: #fff3cd; color: #856404; }
+  .dir-card .info .tags span.city-tag { background: #e3f2fd; color: var(--accent); }
+  .dir-card .rating {
+    margin-left: auto; text-align: right; font-size: 12px;
+    font-weight: 700; color: var(--orange); white-space: nowrap;
+  }
+
+  .qa-item { padding: 16px; border-bottom: 1px solid var(--gray1); }
+  .qa-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .qa-item .meta { font-size: 11px; color: var(--gray3); display: flex; gap: 12px; flex-wrap: wrap; }
+  .qa-item .ai-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; background: #e8f5e9; color: var(--green);
+    padding: 2px 8px; border-radius: 3px; font-weight: 700;
+  }
+
+  .wire-footer {
+    background: var(--gray1); padding: 24px; text-align: center;
+    font-size: 11px; color: var(--gray3); border-top: 1px solid var(--gray2);
+  }
+
+  /* City selector bar */
+  .city-selector {
+    display: flex; gap: 6px; padding: 12px 24px;
+    background: #fafaf8; border-bottom: 1px solid var(--gray1);
+    flex-wrap: wrap;
+  }
+  .city-selector .wire-btn { font-size: 11px; padding: 5px 12px; }
+
+  .wire-page { display: none; }
+  .wire-page.active { display: block; }
+
+  /* Comparison card */
+  .city-compare-card {
+    border: 1px solid var(--gray1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .city-compare-card .city-header {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: 1px solid var(--gray1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .city-compare-card .city-header.hcm { background: #fff3e0; }
+  .city-compare-card .city-header.hn { background: #e8f5e9; }
+  .city-compare-card .city-header.dn { background: #e3f2fd; }
+  .city-compare-card .city-header.nt { background: #fce4ec; }
+  .city-compare-card .city-header.pq { background: #f3e5f5; }
+  .city-compare-card .city-body { padding: 14px 16px; }
+  .city-compare-card .city-stat {
+    display: flex; justify-content: space-between;
+    padding: 5px 0; font-size: 12px; border-bottom: 1px solid var(--gray1);
+  }
+  .city-compare-card .city-stat:last-child { border: 0; }
+  .city-compare-card .city-stat .val { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1><span>KBizLink</span>.com — 와이어프레임</h1>
+  <div class="badges">
+    <span class="badge changed">🔄 v2 수정본</span>
+    <span class="badge">베트남 전체 커버리지</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h3>페이지 구조</h3>
+      <div class="sidebar-item active" onclick="showPage('home')">
+        <span class="icon">🏠</span> 메인 (홈)
+        <span class="tag changed">수정</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('city')">
+        <span class="icon">🏙️</span> 도시별 허브
+        <span class="tag changed">신규</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('visa')">
+        <span class="icon">📋</span> 비자·체류
+        <span class="tag mvp">MVP</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('property')">
+        <span class="icon">🏢</span> 부동산
+        <span class="tag changed">수정</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('business')">
+        <span class="icon">💼</span> 법인설립·사업
+        <span class="tag changed">수정</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('retire')">
+        <span class="icon">🌴</span> 은퇴·이주
+        <span class="tag mvp">MVP</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('directory')">
+        <span class="icon">📒</span> 비즈니스 디렉토리
+        <span class="tag changed">수정</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('insight')">
+        <span class="icon">📰</span> 뉴스·인사이트
+        <span class="tag mvp">MVP</span>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <h3>2단계 확장</h3>
+      <div class="sidebar-item" onclick="showPage('qa')">
+        <span class="icon">💬</span> Q&A (Ask)
+        <span class="tag v2">v2</span>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <h3>참고</h3>
+      <div class="sidebar-item" onclick="showPage('wpguide')">
+        <span class="icon">🔧</span> WordPress 구현 가이드
+        <span class="tag changed">신규</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('revenue')">
+        <span class="icon">💰</span> 수익 모델 요약
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ════════════ HOME v2 ════════════ -->
+    <div class="wire-page active" id="page-home">
+      <div class="page-header">
+        <h2>🏠 메인 페이지 — v2 (베트남 전체)</h2>
+        <p>다낭 한정 → 베트남 전체로 확장. 도시별 진입점 제공. 핵심 타겟: 한국에서 베트남 진출을 검토하는 사업자</p>
+      </div>
+
+      <div class="annotation changed">
+        <strong>🔄 v1 → v2 변경:</strong> 히어로 카피를 "베트남 전체"로 변경. 도시 선택 칩 추가. 도시별 비교 섹션 신설. 타겟을 "다낭 거주자" → "한국 내 베트남 진출 검토자"로 확대
+      </div>
+
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item">비자·체류</div>
+          <div class="wire-nav-item">부동산</div>
+          <div class="wire-nav-item">법인설립</div>
+          <div class="wire-nav-item">은퇴·이주</div>
+          <div class="wire-nav-item">디렉토리</div>
+          <div class="wire-nav-item">뉴스</div>
+          <div class="wire-nav-item">Q&A</div>
+          <div class="wire-nav-right">
+            <div class="wire-btn">로그인</div>
+            <div class="wire-btn primary">업체등록</div>
+          </div>
+        </div>
+
+        <div class="wire-hero-v2">
+          <h1>베트남에서 사업하거나 살고 싶다면,<br>여기서 시작하세요</h1>
+          <div class="subtitle">법인설립 · 부동산 · 비자 · 은퇴 — 데이터 기반 의사결정 플랫폼</div>
+          <div class="cities">
+            <span class="city-chip active">🇻🇳 전체</span>
+            <span class="city-chip">호치민</span>
+            <span class="city-chip">하노이</span>
+            <span class="city-chip">다낭</span>
+            <span class="city-chip">나트랑</span>
+            <span class="city-chip">푸꾸옥</span>
+          </div>
+          <div class="search-bar">
+            <input placeholder="궁금한 것을 검색하세요 (예: 호치민 법인설립 비용, 다낭 아파트 투자)" />
+            <button>검색</button>
+          </div>
+          <div class="trust-line">2,400+ 등록 업체 · 5개 도시 커버 · 주간 뉴스레터 구독자 3,000+</div>
+        </div>
+
+        <div class="annotation wp">
+          <strong>🔧 WordPress 구현:</strong> 히어로 → Elementor 또는 테마 빌더로 구현 가능. 도시 필터 칩은 카테고리 링크로 처리.
+        </div>
+
+        <!-- City Comparison -->
+        <div class="wire-section-header">
+          <h3>🏙️ 도시별 한눈에 비교</h3>
+          <a href="#">상세 비교 →</a>
+        </div>
+        <div class="wire-grid cols-5">
+          <div class="city-compare-card">
+            <div class="city-header hcm">🏙️ 호치민</div>
+            <div class="city-body">
+              <div class="city-stat"><span>한인 수</span><span class="val">~100K</span></div>
+              <div class="city-stat"><span>아파트/㎡</span><span class="val">$3,200</span></div>
+              <div class="city-stat"><span>월 생활비</span><span class="val">$1,370</span></div>
+              <div class="city-stat"><span>법인설립</span><span class="val">$3,500</span></div>
+            </div>
+          </div>
+          <div class="city-compare-card">
+            <div class="city-header hn">🏛️ 하노이</div>
+            <div class="city-body">
+              <div class="city-stat"><span>한인 수</span><span class="val">~50K</span></div>
+              <div class="city-stat"><span>아파트/㎡</span><span class="val">$2,900</span></div>
+              <div class="city-stat"><span>월 생활비</span><span class="val">$1,200</span></div>
+              <div class="city-stat"><span>법인설립</span><span class="val">$3,200</span></div>
+            </div>
+          </div>
+          <div class="city-compare-card">
+            <div class="city-header dn">🏖️ 다낭</div>
+            <div class="city-body">
+              <div class="city-stat"><span>한인 수</span><span class="val">~7K</span></div>
+              <div class="city-stat"><span>아파트/㎡</span><span class="val">$1,850</span></div>
+              <div class="city-stat"><span>월 생활비</span><span class="val">$930</span></div>
+              <div class="city-stat"><span>법인설립</span><span class="val">$2,500</span></div>
+            </div>
+          </div>
+          <div class="city-compare-card">
+            <div class="city-header nt">🌊 나트랑</div>
+            <div class="city-body">
+              <div class="city-stat"><span>한인 수</span><span class="val">~2K</span></div>
+              <div class="city-stat"><span>아파트/㎡</span><span class="val">$1,400</span></div>
+              <div class="city-stat"><span>월 생활비</span><span class="val">$800</span></div>
+              <div class="city-stat"><span>법인설립</span><span class="val">$2,300</span></div>
+            </div>
+          </div>
+          <div class="city-compare-card">
+            <div class="city-header pq">🌴 푸꾸옥</div>
+            <div class="city-body">
+              <div class="city-stat"><span>한인 수</span><span class="val">~500</span></div>
+              <div class="city-stat"><span>아파트/㎡</span><span class="val">$1,600</span></div>
+              <div class="city-stat"><span>월 생활비</span><span class="val">$750</span></div>
+              <div class="city-stat"><span>법인설립</span><span class="val">$2,800</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="annotation">
+          <strong>💡 SEO 핵심:</strong> "호치민 vs 다낭 생활비", "베트남 도시별 법인설립 비용 비교" — 이런 비교 키워드가 검색량 최대. 이 섹션 하나가 트래픽 엔진
+        </div>
+
+        <div class="wire-section-header">
+          <h3>🔧 시뮬레이터 · 계산기</h3>
+          <a href="#">전체 보기 →</a>
+        </div>
+        <div class="wire-grid cols-3">
+          <div class="wire-card">
+            <div class="card-icon">🏗️</div>
+            <h4>법인설립 비용 계산기</h4>
+            <p>업종 · 도시 · 자본금 입력 → 예상 비용 산출</p>
+            <div class="revenue-tag">💰 프리미엄 리포트 유료</div>
+          </div>
+          <div class="wire-card">
+            <div class="card-icon">🏠</div>
+            <h4>부동산 수익률 시뮬레이터</h4>
+            <p>도시별 매매 vs 임대 투자 수익 비교</p>
+            <div class="revenue-tag">💰 상세분석 유료</div>
+          </div>
+          <div class="wire-card">
+            <div class="card-icon">💰</div>
+            <h4>도시별 생활비 계산기</h4>
+            <p>나의 라이프스타일 → 도시별 월 생활비 비교</p>
+          </div>
+        </div>
+
+        <div class="wire-section-header">
+          <h3>📰 최신 뉴스 · 정책 변경</h3>
+          <a href="#">전체 보기 →</a>
+        </div>
+        <div class="wire-grid cols-2" style="padding-bottom:0">
+          <div class="wire-card">
+            <h4>🔴 베트남 외국인 부동산 소유 규정 개정안 발표</h4>
+            <p>전체 · 2024.12.15 · 🤖 자동수집 · 정책변경</p>
+          </div>
+          <div class="wire-card">
+            <h4>호치민, 지하철 1호선 개통으로 부동산 시세 변동</h4>
+            <p>호치민 · 2024.12.12 · 🤖 자동수집 · 부동산</p>
+          </div>
+        </div>
+
+        <div class="newsletter-bar">
+          <div>
+            <h4>📧 주간 베트남 비즈니스 브리핑</h4>
+            <p>매주 월요일, 5개 도시 핵심 뉴스와 정책 변경을 한국어로 요약</p>
+          </div>
+          <div class="nl-form">
+            <input placeholder="이메일 주소" />
+            <div class="wire-btn cta" style="padding:8px 16px;border-radius:4px">구독하기</div>
+          </div>
+        </div>
+
+        <div class="wire-footer">
+          © 2025 KBizLink.com · 호치민 · 하노이 · 다낭 · 나트랑 · 푸꾸옥<br>
+          이용약관 · 개인정보처리방침 · 광고문의 · 업체등록
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ CITY HUB (NEW) ════════════ -->
+    <div class="wire-page" id="page-city">
+      <div class="page-header">
+        <h2>🏙️ 도시별 허브 페이지 — 신규</h2>
+        <p>각 도시별 전용 랜딩 페이지. SEO 키워드: "호치민 법인설립", "다낭 부동산" 등 도시+주제 조합 키워드 공략</p>
+      </div>
+
+      <div class="annotation changed">
+        <strong>🔄 신규 페이지:</strong> 도시별 허브가 있어야 "호치민 법인설립 비용", "다낭 아파트 투자" 같은 도시+주제 롱테일 키워드를 잡을 수 있음. 이게 트래픽의 60%를 차지할 예상
+      </div>
+
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/city/danang</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item">비자·체류</div>
+          <div class="wire-nav-item">부동산</div>
+          <div class="wire-nav-item">법인설립</div>
+        </div>
+        <div class="city-selector">
+          <div class="wire-btn city">호치민</div>
+          <div class="wire-btn city">하노이</div>
+          <div class="wire-btn city active-city">다낭</div>
+          <div class="wire-btn city">나트랑</div>
+          <div class="wire-btn city">푸꾸옥</div>
+        </div>
+        <div class="wire-body">
+          <div style="padding:24px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-bottom:1px solid #90caf9">
+            <h2 style="font-family:'Plus Jakarta Sans';font-size:24px;font-weight:800;margin-bottom:6px">🏖️ 다낭 비즈니스 가이드</h2>
+            <p style="font-size:13px;color:var(--gray4)">한인 약 7,000명 · 사업체 300+ · 월 생활비 $930 · 아파트 $1,850/㎡</p>
+          </div>
+
+          <div class="wire-section-header"><h3>📊 다낭 핵심 지표</h3></div>
+          <div class="wire-grid cols-4">
+            <div class="wire-card" style="text-align:center">
+              <p style="font-size:10px;color:var(--gray3)">아파트 평균가</p>
+              <div style="font-size:20px;font-weight:800;color:var(--accent);font-family:'Plus Jakarta Sans'">$1,850<span style="font-size:11px;font-weight:400">/㎡</span></div>
+              <p style="color:var(--green);font-size:11px">▲ 4.2% YoY</p>
+            </div>
+            <div class="wire-card" style="text-align:center">
+              <p style="font-size:10px;color:var(--gray3)">월 생활비</p>
+              <div style="font-size:20px;font-weight:800;font-family:'Plus Jakarta Sans'">$930</div>
+              <p style="font-size:11px;color:var(--gray3)">1인 기준</p>
+            </div>
+            <div class="wire-card" style="text-align:center">
+              <p style="font-size:10px;color:var(--gray3)">법인설립 비용</p>
+              <div style="font-size:20px;font-weight:800;font-family:'Plus Jakarta Sans'">$2,500</div>
+              <p style="font-size:11px;color:var(--gray3)">평균</p>
+            </div>
+            <div class="wire-card" style="text-align:center">
+              <p style="font-size:10px;color:var(--gray3)">등록 업체</p>
+              <div style="font-size:20px;font-weight:800;font-family:'Plus Jakarta Sans'">127</div>
+              <p style="font-size:11px;color:var(--gray3)">KBizLink 기준</p>
+            </div>
+          </div>
+
+          <div class="wire-section-header"><h3>📂 다낭 가이드</h3></div>
+          <div class="wire-grid cols-3">
+            <div class="wire-card" style="cursor:pointer"><div class="card-icon">🏗️</div><h4>다낭 법인설립 가이드</h4><p>업종별 절차·비용·주의사항</p></div>
+            <div class="wire-card" style="cursor:pointer"><div class="card-icon">🏠</div><h4>다낭 부동산 투자</h4><p>외국인 구매 가능 지역·시세</p></div>
+            <div class="wire-card" style="cursor:pointer"><div class="card-icon">🌴</div><h4>다낭 은퇴·이주</h4><p>생활비·의료·한인 커뮤니티</p></div>
+          </div>
+
+          <div class="wire-section-header"><h3>🏢 다낭 등록 업체</h3><a href="#">전체 보기 →</a></div>
+          <div style="padding:0 24px 24px">
+            <div class="dir-card">
+              <div class="avatar">⚖️</div>
+              <div class="info">
+                <h4>다낭 법률사무소</h4>
+                <p>한국어 상담 · 법인설립 · 투자비자</p>
+                <div class="tags"><span class="premium">⭐ 프리미엄</span><span class="city-tag">다낭</span><span>법무</span></div>
+              </div>
+              <div class="rating">★ 4.8</div>
+            </div>
+            <div class="dir-card">
+              <div class="avatar">📦</div>
+              <div class="info">
+                <h4>다낭 물류 서비스</h4>
+                <p>한-베 국제운송 · 통관 · 3PL</p>
+                <div class="tags"><span class="city-tag">다낭</span><span>물류</span><span>3PL</span></div>
+              </div>
+              <div class="rating">★ 4.5</div>
+            </div>
+          </div>
+
+          <div class="annotation wp">
+            <strong>🔧 WordPress 구현:</strong> 도시별 허브 = WordPress "카테고리" 아카이브 페이지. 각 도시를 최상위 카테고리로 설정하고, Elementor 테마 빌더로 카테고리별 커스텀 레이아웃 적용
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ VISA ════════════ -->
+    <div class="wire-page" id="page-visa">
+      <div class="page-header">
+        <h2>📋 비자·체류</h2>
+        <p>비자 비교표 + 시뮬레이터 + 정책 변경 알림 (v1과 동일)</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/visa</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item highlight">비자·체류</div>
+          <div class="wire-nav-item">부동산</div>
+          <div class="wire-nav-item">법인설립</div>
+        </div>
+        <div class="wire-body">
+          <div class="wire-section-header"><h3>비자 종류 비교표</h3></div>
+          <div style="padding:0 24px 16px;overflow-x:auto">
+            <table class="wire-table">
+              <tr><th>비자 종류</th><th>체류기간</th><th>취업</th><th>투자금</th><th>난이도</th></tr>
+              <tr><td>관광 (E)</td><td>30일</td><td>❌</td><td>없음</td><td>⭐</td></tr>
+              <tr><td>투자 (ĐT)</td><td>5년</td><td>✅</td><td>$50K+</td><td>⭐⭐⭐</td></tr>
+              <tr><td>노동 (LĐ)</td><td>2년</td><td>✅</td><td>없음</td><td>⭐⭐</td></tr>
+              <tr><td>은퇴</td><td>1년</td><td>❌</td><td>증빙</td><td>⭐⭐</td></tr>
+            </table>
+          </div>
+          <div class="wire-section-header"><h3>🧭 비자 적합도 시뮬레이터</h3></div>
+          <div class="wire-grid cols-sidebar">
+            <div class="wire-card" style="margin:0">
+              <div class="wire-input-group"><label>방문 목적</label><div class="wire-select">사업 / 취업 / 은퇴 / 관광 ▾</div></div>
+              <div class="wire-input-group"><label>예상 체류기간</label><div class="wire-select">1개월 미만 / 1-6개월 / 1년 이상 ▾</div></div>
+              <div class="wire-input-group"><label>희망 도시</label><div class="wire-select">호치민 / 하노이 / 다낭 / 나트랑 ▾</div></div>
+              <div class="wire-btn primary" style="width:100%;text-align:center;padding:10px">추천 비자 확인</div>
+            </div>
+            <div class="wire-result-box">
+              <h4>🎯 추천 결과</h4>
+              <div class="wire-result-row"><span>최적 비자</span><span class="val">투자비자 (ĐT)</span></div>
+              <div class="wire-result-row"><span>예상 비용</span><span class="val">$1,200 - $2,500</span></div>
+              <div style="margin-top:14px">
+                <div class="wire-btn primary">📄 상세 가이드 보기</div>
+                <div class="wire-btn" style="margin-left:6px">🏢 에이전트 찾기</div>
+              </div>
+              <div class="revenue-tag" style="margin-top:12px">💰 에이전트 연결 소개비</div>
+            </div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ PROPERTY v2 ════════════ -->
+    <div class="wire-page" id="page-property">
+      <div class="page-header">
+        <h2>🏢 부동산 — v2 (도시별 필터)</h2>
+        <p>5개 도시 시세 대시보드 + 도시 필터 추가</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/property</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item">비자</div>
+          <div class="wire-nav-item highlight">부동산</div>
+          <div class="wire-nav-item">법인설립</div>
+        </div>
+        <div class="city-selector">
+          <div class="wire-btn city active-city">전체</div>
+          <div class="wire-btn city">호치민</div>
+          <div class="wire-btn city">하노이</div>
+          <div class="wire-btn city">다낭</div>
+          <div class="wire-btn city">나트랑</div>
+          <div class="wire-btn city">푸꾸옥</div>
+        </div>
+        <div class="wire-body">
+          <div class="wire-section-header"><h3>📊 도시별 시세 대시보드</h3></div>
+          <div class="wire-grid cols-5" style="padding-bottom:8px">
+            <div class="wire-card" style="text-align:center;border-left:3px solid #ff9800"><h4>호치민</h4><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">$3,200</div><p>/㎡ <span style="color:var(--accent2)">▲7.1%</span></p></div>
+            <div class="wire-card" style="text-align:center;border-left:3px solid var(--green)"><h4>하노이</h4><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">$2,900</div><p>/㎡ <span style="color:var(--green)">▲3.8%</span></p></div>
+            <div class="wire-card" style="text-align:center;border-left:3px solid var(--accent)"><h4>다낭</h4><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">$1,850</div><p>/㎡ <span style="color:var(--green)">▲4.2%</span></p></div>
+            <div class="wire-card" style="text-align:center;border-left:3px solid #e91e63"><h4>나트랑</h4><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">$1,400</div><p>/㎡ <span style="color:var(--green)">▲2.5%</span></p></div>
+            <div class="wire-card" style="text-align:center;border-left:3px solid #9c27b0"><h4>푸꾸옥</h4><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">$1,600</div><p>/㎡ <span style="color:var(--green)">▲5.1%</span></p></div>
+          </div>
+
+          <div class="wire-section-header"><h3>🧮 수익률 시뮬레이터</h3></div>
+          <div class="wire-grid cols-sidebar">
+            <div class="wire-card" style="margin:0">
+              <div class="wire-input-group"><label>도시</label><div class="wire-select">호치민 / 하노이 / 다낭 / 나트랑 / 푸꾸옥 ▾</div></div>
+              <div class="wire-input-group"><label>부동산 유형</label><div class="wire-select">아파트 / 빌라 / 타운하우스 ▾</div></div>
+              <div class="wire-input-group"><label>매매가 (USD)</label><div class="wire-input" style="color:var(--gray3)">$150,000</div></div>
+              <div class="wire-btn primary" style="width:100%;text-align:center;padding:10px">수익률 계산</div>
+            </div>
+            <div class="wire-result-box">
+              <h4>📈 투자 분석</h4>
+              <div class="wire-result-row"><span>연간 임대 수익률</span><span class="val">6.4%</span></div>
+              <div class="wire-result-row"><span>5년 예상 시세차익</span><span class="val">+$32,000</span></div>
+              <div class="wire-result-row"><span>외국인 구매 가능</span><span class="val">✅ (50년 리스)</span></div>
+              <div class="revenue-tag" style="margin-top:12px">💰 상세 리포트 $9.90 · 에이전트 연결 소개비</div>
+            </div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ BUSINESS v2 ════════════ -->
+    <div class="wire-page" id="page-business">
+      <div class="page-header">
+        <h2>💼 법인설립 — v2 (도시 선택 추가)</h2>
+        <p>도시별 비용 차이를 보여주는 것이 핵심 차별점</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/business</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item">비자</div>
+          <div class="wire-nav-item">부동산</div>
+          <div class="wire-nav-item highlight">법인설립</div>
+        </div>
+        <div class="city-selector">
+          <div class="wire-btn city active-city">전체</div>
+          <div class="wire-btn city">호치민</div>
+          <div class="wire-btn city">하노이</div>
+          <div class="wire-btn city">다낭</div>
+        </div>
+        <div class="wire-body">
+          <div class="wire-section-header"><h3>🏙️ 도시별 법인설립 비용 비교</h3></div>
+          <div style="padding:0 24px 16px;overflow-x:auto">
+            <table class="wire-table">
+              <tr><th>항목</th><th>호치민</th><th>하노이</th><th>다낭</th></tr>
+              <tr><td>법인 등록비</td><td>$3,000-4,500</td><td>$2,800-4,000</td><td>$2,000-3,500</td></tr>
+              <tr><td>사무실 임대 (월)</td><td>$1,000-2,000</td><td>$800-1,500</td><td>$500-1,000</td></tr>
+              <tr><td>인건비 5인 (월)</td><td>$3,000-5,000</td><td>$2,500-4,000</td><td>$2,000-3,500</td></tr>
+              <tr style="font-weight:700;background:#f5f5f0"><td>초기 총 비용</td><td>$10,000-18,000</td><td>$8,500-15,000</td><td>$6,500-12,000</td></tr>
+            </table>
+          </div>
+
+          <div class="annotation">
+            <strong>💡 이 비교표 하나가 핵심 바이럴 콘텐츠.</strong> "베트남 법인설립 비용 도시별 비교"로 검색하면 이 페이지가 나와야 함
+          </div>
+
+          <div class="wire-section-header"><h3>🧮 법인설립 비용 시뮬레이터</h3></div>
+          <div class="wire-grid cols-sidebar">
+            <div class="wire-card" style="margin:0">
+              <div class="wire-input-group"><label>업종</label><div class="wire-select">무역 / 제조 / F&B / IT ▾</div></div>
+              <div class="wire-input-group"><label>설립 도시</label><div class="wire-select">호치민 / 하노이 / 다낭 ▾</div></div>
+              <div class="wire-input-group"><label>자본금 (USD)</label><div class="wire-input" style="color:var(--gray3)">$50,000</div></div>
+              <div class="wire-input-group"><label>직원 수</label><div class="wire-input" style="color:var(--gray3)">5명</div></div>
+              <div class="wire-btn primary" style="width:100%;text-align:center;padding:10px">비용 산출</div>
+            </div>
+            <div class="wire-result-box">
+              <h4>💰 예상 비용</h4>
+              <div class="wire-result-row"><span>법인 등록비</span><span class="val">$2,500 - $4,000</span></div>
+              <div class="wire-result-row"><span>사무실 임대 (월)</span><span class="val">$800 - $1,500</span></div>
+              <div class="wire-result-row"><span>인건비 (월/5명)</span><span class="val">$2,500 - $4,000</span></div>
+              <div class="wire-result-row"><span style="font-weight:700">초기 총 비용</span><span class="val" style="font-size:16px">$8,000 - $15,000</span></div>
+              <div style="margin-top:12px">
+                <div class="wire-btn primary">📄 상세 리포트</div>
+                <div class="wire-btn" style="margin-left:6px">🏢 법무사 연결</div>
+              </div>
+              <div class="revenue-tag" style="margin-top:10px">💰 법무사 연결 건당 $200-500</div>
+            </div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ RETIRE ════════════ -->
+    <div class="wire-page" id="page-retire">
+      <div class="page-header">
+        <h2>🌴 은퇴·이주</h2>
+        <p>도시별 생활비 비교 (v1과 동일, 이미 5개 도시 포함)</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/retire</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item highlight">은퇴·이주</div>
+        </div>
+        <div class="wire-body">
+          <div class="wire-section-header"><h3>🏙️ 도시별 월 생활비 비교</h3></div>
+          <div style="padding:0 24px 16px;overflow-x:auto">
+            <table class="wire-table">
+              <tr><th>항목</th><th>호치민</th><th>하노이</th><th>다낭</th><th>나트랑</th><th>푸꾸옥</th></tr>
+              <tr><td>원룸 임대</td><td>$550</td><td>$500</td><td>$350</td><td>$300</td><td>$400</td></tr>
+              <tr><td>식비</td><td>$350</td><td>$300</td><td>$250</td><td>$220</td><td>$250</td></tr>
+              <tr><td>교통</td><td>$120</td><td>$100</td><td>$80</td><td>$60</td><td>$70</td></tr>
+              <tr><td>의료보험</td><td>$100</td><td>$100</td><td>$100</td><td>$100</td><td>$100</td></tr>
+              <tr><td>여가</td><td>$250</td><td>$200</td><td>$150</td><td>$120</td><td>$130</td></tr>
+              <tr style="font-weight:700;background:#f5f5f0"><td>월 합계</td><td>$1,370</td><td>$1,200</td><td>$930</td><td>$800</td><td>$950</td></tr>
+            </table>
+          </div>
+          <div class="annotation">
+            <strong>💡 바이럴 키워드:</strong> "월 100만원으로 베트남에서 살 수 있을까?" — 이 질문 하나로 네이버/구글 유입 가능
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ DIRECTORY v2 ════════════ -->
+    <div class="wire-page" id="page-directory">
+      <div class="page-header">
+        <h2>📒 디렉토리 — v2 (도시 필터 추가)</h2>
+        <p>업종 + 도시 이중 필터. 초기에는 다낭 업체 중심으로 확보</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/directory</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item highlight">디렉토리</div>
+        </div>
+        <div class="city-selector">
+          <div class="wire-btn city active-city">전체</div>
+          <div class="wire-btn city">호치민</div>
+          <div class="wire-btn city">하노이</div>
+          <div class="wire-btn city">다낭</div>
+          <div class="wire-btn city">나트랑</div>
+        </div>
+        <div class="wire-body">
+          <div style="padding:12px 24px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--gray1)">
+            <div class="wire-btn primary">전체</div>
+            <div class="wire-btn">법무</div>
+            <div class="wire-btn">회계·세무</div>
+            <div class="wire-btn">부동산</div>
+            <div class="wire-btn">물류</div>
+            <div class="wire-btn">통번역</div>
+            <div class="wire-btn">IT</div>
+            <div class="wire-btn">F&B</div>
+            <div class="wire-btn">의료</div>
+          </div>
+
+          <div style="padding:16px 24px">
+            <div class="dir-card">
+              <div class="avatar">⚖️</div>
+              <div class="info">
+                <h4>베트남 법률사무소 K&P</h4>
+                <p>한국 변호사 상주 · 법인설립 · 투자자문</p>
+                <div class="tags"><span class="premium">⭐ 프리미엄</span><span class="city-tag">호치민</span><span class="city-tag">다낭</span><span>법무</span></div>
+              </div>
+              <div class="rating">★ 4.9<br><span style="font-size:10px;color:var(--gray3)">47건</span></div>
+            </div>
+            <div class="dir-card">
+              <div class="avatar">📊</div>
+              <div class="info">
+                <h4>VN택스 회계법인</h4>
+                <p>한국어 세무신고 · 급여관리 · 감사</p>
+                <div class="tags"><span class="city-tag">호치민</span><span>세무</span><span>회계</span></div>
+              </div>
+              <div class="rating">★ 4.7<br><span style="font-size:10px;color:var(--gray3)">31건</span></div>
+            </div>
+            <div class="dir-card">
+              <div class="avatar">📦</div>
+              <div class="info">
+                <h4>다낭 물류 서비스</h4>
+                <p>한-베 국제운송 · 통관 · 3PL</p>
+                <div class="tags"><span class="city-tag">다낭</span><span>물류</span><span>3PL</span></div>
+              </div>
+              <div class="rating">★ 4.5<br><span style="font-size:10px;color:var(--gray3)">18건</span></div>
+            </div>
+          </div>
+
+          <div class="annotation wp">
+            <strong>🔧 WordPress 구현:</strong> GeoDirectory 플러그인 또는 Business Directory Plugin. 도시 = Location 택소노미, 업종 = Category 택소노미. 프리미엄 리스팅은 플러그인 내장 결제 기능 활용
+          </div>
+
+          <div class="revenue-panel">
+            <h4>💰 디렉토리 수익</h4>
+            <div class="revenue-item"><span>기본 등록 (무료)</span><span>업체명+연락처</span></div>
+            <div class="revenue-item"><span>프리미엄</span><span class="amount">$30-100/월</span></div>
+            <div class="revenue-item"><span>상단 노출</span><span class="amount">$100-300/월</span></div>
+            <div class="revenue-item"><span>리드 연결</span><span class="amount">$50-500/건</span></div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ INSIGHT ════════════ -->
+    <div class="wire-page" id="page-insight">
+      <div class="page-header">
+        <h2>📰 뉴스·인사이트</h2>
+        <p>봇 자동수집 + 도시 태그 추가 (v1과 구조 동일)</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/insight</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item highlight">뉴스</div>
+        </div>
+        <div class="city-selector">
+          <div class="wire-btn city active-city">전체</div>
+          <div class="wire-btn city">호치민</div>
+          <div class="wire-btn city">하노이</div>
+          <div class="wire-btn city">다낭</div>
+        </div>
+        <div class="wire-body">
+          <div class="wire-section-header"><h3>📊 실시간 지표</h3></div>
+          <div class="wire-grid cols-4" style="padding-bottom:8px">
+            <div class="wire-card" style="text-align:center"><p style="font-size:10px;color:var(--gray3)">USD/VND</p><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">25,420</div></div>
+            <div class="wire-card" style="text-align:center"><p style="font-size:10px;color:var(--gray3)">KRW/VND</p><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">18.2</div></div>
+            <div class="wire-card" style="text-align:center"><p style="font-size:10px;color:var(--gray3)">VN-Index</p><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">1,284</div></div>
+            <div class="wire-card" style="text-align:center"><p style="font-size:10px;color:var(--gray3)">GDP 성장률</p><div style="font-size:18px;font-weight:800;font-family:'Plus Jakarta Sans'">6.5%</div></div>
+          </div>
+          <div class="wire-section-header"><h3>📰 최신 뉴스</h3></div>
+          <div style="padding:0 24px 24px">
+            <div class="wire-card" style="margin-bottom:10px;border-left:3px solid var(--accent2)">
+              <h4>🔴 베트남 외국인 투자기업 법인세 인하 검토</h4>
+              <p><span style="font-size:10px;background:var(--gray1);padding:2px 6px;border-radius:3px">전체</span> 2024.12.15 · 🤖 AI 요약</p>
+            </div>
+            <div class="wire-card" style="margin-bottom:10px">
+              <h4>호치민 지하철 1호선 개통, 부동산 시세 영향</h4>
+              <p><span style="font-size:10px;background:#fff3e0;padding:2px 6px;border-radius:3px">호치민</span> 2024.12.12 · 🤖 AI 요약</p>
+            </div>
+            <div class="wire-card" style="margin-bottom:10px">
+              <h4>다낭 IT파크 2단계 착공, 한국 기업 입주 문의 증가</h4>
+              <p><span style="font-size:10px;background:#e3f2fd;padding:2px 6px;border-radius:3px">다낭</span> 2024.12.10 · 🤖 AI 요약</p>
+            </div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ Q&A ════════════ -->
+    <div class="wire-page" id="page-qa">
+      <div class="page-header">
+        <h2>💬 Q&A — v2</h2>
+        <p>AI 1차 답변 + 전문가 보충. 도시 태그 추가</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">🔒 kbizlink.com/ask</div>
+        </div>
+        <div class="wire-nav">
+          <div class="wire-logo">KBiz<span>Link</span></div>
+          <div class="wire-nav-item highlight">Q&A</div>
+        </div>
+        <div class="wire-body">
+          <div style="padding:16px 24px;display:flex;gap:6px;flex-wrap:wrap">
+            <div class="wire-btn primary">전체</div>
+            <div class="wire-btn">법인설립</div>
+            <div class="wire-btn">부동산</div>
+            <div class="wire-btn">비자</div>
+            <div class="wire-btn">세무</div>
+          </div>
+          <div class="qa-item">
+            <h4>호치민에서 F&B 법인설립 시 필요한 허가증?</h4>
+            <div class="meta">
+              <span>김OO · 2시간 전</span>
+              <span style="font-size:10px;background:#fff3e0;padding:2px 6px;border-radius:3px;font-weight:600">호치민</span>
+              <span class="ai-badge">🤖 AI 답변 완료</span>
+            </div>
+          </div>
+          <div class="qa-item">
+            <h4>다낭 vs 나트랑, 은퇴 생활 어디가 나을까요?</h4>
+            <div class="meta">
+              <span>이OO · 5시간 전</span>
+              <span style="font-size:10px;background:#e3f2fd;padding:2px 6px;border-radius:3px;font-weight:600">다낭</span>
+              <span style="font-size:10px;background:#fce4ec;padding:2px 6px;border-radius:3px;font-weight:600">나트랑</span>
+              <span class="ai-badge">🤖 AI 답변 완료</span>
+              <span style="font-size:10px;background:#e3f2fd;color:var(--accent);padding:2px 8px;border-radius:3px;font-weight:700">✅ 전문가 검증</span>
+            </div>
+          </div>
+        </div>
+        <div class="wire-footer">© 2025 KBizLink.com</div>
+      </div>
+    </div>
+
+    <!-- ════════════ WP GUIDE (NEW) ════════════ -->
+    <div class="wire-page" id="page-wpguide">
+      <div class="page-header">
+        <h2>🔧 WordPress 구현 가이드</h2>
+        <p>와이어프레임 → WordPress 실제 구현 매핑</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">📊 WordPress Implementation Guide</div>
+        </div>
+        <div class="wire-body">
+          <div style="padding:24px;overflow-x:auto">
+            <table class="wire-table">
+              <tr><th>와이어프레임 요소</th><th>WordPress 구현</th><th>비용</th><th>난이도</th></tr>
+              <tr><td><strong>전체 테마·레이아웃</strong></td><td>ListingPro 또는 flavor Theme + Flavor</td><td>$69-89</td><td>⭐⭐</td></tr>
+              <tr><td><strong>페이지 빌더</strong></td><td>Flavor (기본 내장) 또는 Flavor</td><td>$0-59</td><td>⭐⭐</td></tr>
+              <tr><td><strong>디렉토리 시스템</strong></td><td>GeoDirectory 또는 Business Directory Plugin</td><td>$0-199</td><td>⭐⭐</td></tr>
+              <tr><td><strong>도시별 필터</strong></td><td>Custom Taxonomy (도시) + 카테고리 (업종)</td><td>$0</td><td>⭐⭐</td></tr>
+              <tr><td><strong>시뮬레이터 3종</strong></td><td>React 위젯 → iframe/shortcode 임베드</td><td>커스텀 개발</td><td>⭐⭐⭐</td></tr>
+              <tr><td><strong>뉴스 자동발행</strong></td><td>WP REST API + 외부 크롤러 봇</td><td>커스텀 개발</td><td>⭐⭐⭐</td></tr>
+              <tr><td><strong>Q&A 시스템</strong></td><td>AnsPress 또는 QAPress 플러그인</td><td>$0-49</td><td>⭐⭐</td></tr>
+              <tr><td><strong>SEO</strong></td><td>RankMath Pro</td><td>$59/년</td><td>⭐</td></tr>
+              <tr><td><strong>뉴스레터</strong></td><td>Mailchimp / FluentCRM</td><td>$0-99</td><td>⭐</td></tr>
+              <tr><td><strong>다국어 (한/영/베)</strong></td><td>WPML 또는 Flavor</td><td>$39-99</td><td>⭐⭐</td></tr>
+              <tr><td><strong>리뷰 시스템</strong></td><td>디렉토리 플러그인 내장</td><td>$0</td><td>⭐</td></tr>
+              <tr style="background:#f5f5f0;font-weight:700"><td>플러그인·테마 총 비용</td><td></td><td>$200-600</td><td></td></tr>
+            </table>
+          </div>
+
+          <div class="annotation wp">
+            <strong>🔧 핵심 포인트:</strong> 와이어프레임의 90%는 WordPress 테마+플러그인으로 커버됩니다. 커스텀 개발이 필요한 건 <strong>시뮬레이터 3종</strong>과 <strong>봇 자동발행</strong> 뿐. 이 부분은 React 위젯 + Node.js 크롤러로 별도 제작하여 WordPress에 연동하는 방식.
+          </div>
+
+          <div style="padding:0 24px 24px">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:12px">📐 WordPress에서 이 디자인이 나오는가?</h3>
+            <div class="wire-grid cols-3" style="padding:0">
+              <div class="wire-card" style="border-top:3px solid var(--green)">
+                <h4>✅ 거의 동일하게 가능</h4>
+                <p>네비게이션, 카드 레이아웃, 테이블, 도시 필터, 디렉토리 리스트, 뉴스레터 바, 푸터</p>
+              </div>
+              <div class="wire-card" style="border-top:3px solid var(--orange)">
+                <h4>⚠️ 비슷하지만 조정 필요</h4>
+                <p>히어로 섹션 (도시 칩 → 카테고리 링크로 대체), 시세 대시보드 (정적 표로 대체 가능)</p>
+              </div>
+              <div class="wire-card" style="border-top:3px solid var(--accent2)">
+                <h4>❌ 별도 개발 필요</h4>
+                <p>인터랙티브 시뮬레이터 3종, AI 자동 답변, 실시간 환율 위젯</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ REVENUE ════════════ -->
+    <div class="wire-page" id="page-revenue">
+      <div class="page-header">
+        <h2>💰 수익 모델 — v2 (베트남 전체 기준)</h2>
+        <p>커버리지 확대에 따른 수익 예측 상향</p>
+      </div>
+      <div class="wire-canvas">
+        <div class="browser-chrome">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">📊 Revenue Model v2</div>
+        </div>
+        <div class="wire-body">
+          <div class="annotation changed">
+            <strong>🔄 v1 → v2:</strong> 베트남 전체로 확대하면서 트래픽 풀이 10배 이상 증가. 특히 호치민/하노이 키워드가 검색량의 80%를 차지하므로, 수익 예측을 상향 조정
+          </div>
+          <div style="padding:24px;overflow-x:auto">
+            <table class="wire-table">
+              <tr><th>수익원</th><th>단가</th><th>다낭만 (v1)</th><th>베트남 전체 (v2)</th><th>시작 시점</th></tr>
+              <tr>
+                <td><strong>소개비 (법무/부동산)</strong></td>
+                <td>$200-500/건</td>
+                <td>$400-1,000</td>
+                <td style="color:var(--green);font-weight:700">$1,000-3,000</td>
+                <td>1개월차</td>
+              </tr>
+              <tr>
+                <td><strong>프리미엄 리스팅</strong></td>
+                <td>$30-100/월</td>
+                <td>$300-1,000</td>
+                <td style="color:var(--green);font-weight:700">$900-3,000</td>
+                <td>3개월차</td>
+              </tr>
+              <tr>
+                <td><strong>시뮬레이터 리포트</strong></td>
+                <td>$9.90/건</td>
+                <td>$100-500</td>
+                <td style="color:var(--green);font-weight:700">$500-2,000</td>
+                <td>2개월차</td>
+              </tr>
+              <tr>
+                <td><strong>유료 상담 예약</strong></td>
+                <td>$50/건</td>
+                <td>-</td>
+                <td style="color:var(--green);font-weight:700">$500-1,500</td>
+                <td>2개월차</td>
+              </tr>
+              <tr>
+                <td><strong>배너/뉴스레터</strong></td>
+                <td>$100-500</td>
+                <td>$100-500</td>
+                <td style="color:var(--green);font-weight:700">$500-2,000</td>
+                <td>6개월차</td>
+              </tr>
+              <tr style="background:#f5f5f0;font-weight:700">
+                <td>월 합계 (안정화)</td>
+                <td></td>
+                <td style="color:var(--gray3)">$1,700-7,500</td>
+                <td style="color:var(--accent2);font-size:16px">$3,400-11,500</td>
+                <td></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.wire-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+}
+</script>
+</body>
+</html>
