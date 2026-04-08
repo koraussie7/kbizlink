@@ -17,7 +17,14 @@ export function ListingCard({ business }: ListingCardProps) {
 
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-[16px] font-bold text-[var(--color-ink)]">{business.nameKo}</h3>
+            <h3 className="text-[16px] font-bold text-[var(--color-ink)]">
+              <Link
+                href={`/directory/${business.id}`}
+                className="transition-colors hover:text-[var(--color-primary)]"
+              >
+                {business.nameKo}
+              </Link>
+            </h3>
             {business.isPremium ? (
               <span className="rounded-[3px] bg-[#FFF3CD] px-2 py-[2px] text-[10px] font-semibold text-[#856404]">
                 프리미엄
@@ -25,7 +32,7 @@ export function ListingCard({ business }: ListingCardProps) {
             ) : null}
             {business.isVerified ? (
               <span className="rounded-[3px] bg-[var(--color-blue-light)] px-2 py-[2px] text-[10px] font-semibold text-[var(--color-primary)]">
-                검증
+                검증 완료
               </span>
             ) : null}
           </div>
@@ -46,6 +53,15 @@ export function ListingCard({ business }: ListingCardProps) {
               </Link>
             ))}
           </div>
+
+          <div className="mt-4">
+            <Link
+              href={`/directory/${business.id}`}
+              className="text-[12px] font-semibold text-[var(--color-primary)]"
+            >
+              상세 보기
+            </Link>
+          </div>
         </div>
 
         <div className="md:text-right">
@@ -58,9 +74,11 @@ export function ListingCard({ business }: ListingCardProps) {
           {business.website ? (
             <Link
               href={business.website}
+              target="_blank"
+              rel="noreferrer"
               className="mt-3 inline-flex text-[11px] font-semibold text-[var(--color-primary)]"
             >
-              웹사이트
+              회사 사이트
             </Link>
           ) : null}
         </div>

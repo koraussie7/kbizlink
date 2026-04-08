@@ -42,7 +42,10 @@ export async function getBusinessListings(): Promise<BusinessListing[]> {
 
     return rows.map(mapBusinessRow);
   } catch (error) {
-    console.error("Failed to load businesses from database, using fallback data.", error);
+    console.error(
+      "Failed to load businesses from database, using fallback data.",
+      error,
+    );
     return fallbackBusinesses;
   }
 }
@@ -50,4 +53,26 @@ export async function getBusinessListings(): Promise<BusinessListing[]> {
 export async function getBusinessesByCity(city: CitySlug) {
   const items = await getBusinessListings();
   return items.filter((business) => business.cities.includes(city));
+}
+
+export async function getBusinessById(id: string) {
+  const items = await getBusinessListings();
+  return items.find((business) => business.id === id) ?? null;
+}
+
+export async function getRelatedBusinesses(
+  businessId: string,
+  category: BusinessListing["category"],
+  cities: CitySlug[],
+) {
+  const items = await getBusinessListings();
+
+  return items
+    .filter((business) => business.id !== businessId)
+    .filter(
+      (business) =>
+        business.category === category ||
+        business.cities.some((city) => cities.includes(city)),
+    )
+    .slice(0, 3);
 }
