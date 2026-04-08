@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { getCityBySlug } from "@/lib/constants/cities";
 import type { BusinessListing } from "@/types/directory";
 
 interface ListingCardProps {
@@ -41,7 +42,7 @@ export function ListingCard({ business }: ListingCardProps) {
                 href={`/city/${city}`}
                 className="rounded-[3px] bg-[var(--color-blue-light)] px-2 py-[2px] text-[10px] font-semibold text-[var(--color-primary)]"
               >
-                {city}
+                {getCityBySlug(city)?.name ?? city}
               </Link>
             ))}
           </div>

@@ -7,7 +7,8 @@ export const businesses: BusinessListing[] = [
     name: "Lex Bridge Vietnam",
     nameKo: "렉스브릿지 베트남",
     description: "Cross-border legal advisory for Korean SMEs entering Vietnam.",
-    descriptionKo: "한국 중소기업의 베트남 진출을 위한 법인 설립, 계약, 인허가 자문을 제공합니다.",
+    descriptionKo:
+      "한국 중소기업의 베트남 진출을 위한 법인 설립, 계약, 인허가 자문을 제공합니다.",
     category: "법무",
     cities: ["hochiminh", "hanoi"],
     isPremium: true,
@@ -24,7 +25,8 @@ export const businesses: BusinessListing[] = [
     name: "Han Tax Advisory",
     nameKo: "한택스 어드바이저리",
     description: "Accounting and payroll support for Korean manufacturers.",
-    descriptionKo: "제조업 중심 한국 기업을 위한 회계, 세무, 급여 아웃소싱 서비스를 제공합니다.",
+    descriptionKo:
+      "제조업 중심 한국 기업을 위한 회계, 세무, 급여 아웃소싱 서비스를 제공합니다.",
     category: "회계",
     cities: ["hanoi", "danang"],
     isPremium: false,
@@ -41,7 +43,8 @@ export const businesses: BusinessListing[] = [
     name: "Coastline Property Desk",
     nameKo: "코스트라인 프로퍼티",
     description: "Investment brokerage focused on resort and apartment assets.",
-    descriptionKo: "리조트와 아파트 자산 중심의 투자 중개와 임대 운영 자문을 제공합니다.",
+    descriptionKo:
+      "리조트와 아파트 자산 중심의 투자 중개와 임대 운영 자문을 제공합니다.",
     category: "부동산",
     cities: ["danang", "nhatrang", "phuquoc"],
     isPremium: true,
@@ -58,7 +61,8 @@ export const businesses: BusinessListing[] = [
     name: "Saigon Logi Partners",
     nameKo: "사이공 로지 파트너스",
     description: "Customs clearance and warehouse operation setup for importers.",
-    descriptionKo: "수입 기업을 위한 통관, 창고 운영, 물류 파트너 매칭 서비스를 제공합니다.",
+    descriptionKo:
+      "수입 기업을 위한 통관, 창고 운영, 물류 파트너 매칭 서비스를 제공합니다.",
     category: "물류",
     cities: ["hochiminh"],
     isPremium: false,
@@ -75,7 +79,8 @@ export const businesses: BusinessListing[] = [
     name: "Viva Translate",
     nameKo: "비바 통번역",
     description: "Bilingual contract translation and meeting interpretation.",
-    descriptionKo: "계약 번역, 회의 통역, 현장 통역까지 지원하는 한베 통번역 팀입니다.",
+    descriptionKo:
+      "계약 번역, 회의 통역, 현장 통역까지 지원하는 한베 통번역 팀입니다.",
     category: "통번역",
     cities: ["hochiminh", "danang"],
     isPremium: false,
@@ -90,7 +95,8 @@ export const businesses: BusinessListing[] = [
     name: "River Delta IT Studio",
     nameKo: "리버델타 IT 스튜디오",
     description: "Digital operations, local stack integration, and vendor sourcing.",
-    descriptionKo: "현지 개발 파트너 연결, SaaS 도입, 운영 자동화 구축을 지원합니다.",
+    descriptionKo:
+      "현지 개발 파트너 연결, SaaS 도입, 운영 자동화 구축을 지원합니다.",
     category: "IT",
     cities: ["hochiminh", "hanoi"],
     isPremium: true,
@@ -106,7 +112,8 @@ export const businesses: BusinessListing[] = [
     name: "K-Table Operations",
     nameKo: "케이테이블 오퍼레이션즈",
     description: "F&B launch support from site selection to supplier onboarding.",
-    descriptionKo: "상권 분석, 매장 셋업, 공급처 연결까지 외식업 진출 전 과정을 돕습니다.",
+    descriptionKo:
+      "상권 분석, 매장 셋업, 공급처 연결까지 외식업 진출 전 과정을 돕습니다.",
     category: "F&B",
     cities: ["hochiminh", "danang", "phuquoc"],
     isPremium: true,
@@ -121,7 +128,8 @@ export const businesses: BusinessListing[] = [
     name: "MediSafe Expat Care",
     nameKo: "메디세이프 익스팻 케어",
     description: "Health check, insurance coordination, and concierge medical care.",
-    descriptionKo: "장기 체류자를 위한 검진 예약, 보험 연계, 병원 안내 서비스를 제공합니다.",
+    descriptionKo:
+      "장기 체류자를 위한 검진 예약, 보험 연계, 병원 안내 서비스를 제공합니다.",
     category: "의료",
     cities: ["hochiminh", "hanoi", "nhatrang"],
     isPremium: false,

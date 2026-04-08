@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ListingGrid } from "@/components/directory/ListingGrid";
 import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
 import { getCityBySlug, cities } from "@/lib/constants/cities";
-import { getBusinessesByCity } from "@/lib/data/businesses";
+import { getBusinessesByCity } from "@/lib/db/queries/businesses";
 
 interface CityPageProps {
   params: {
@@ -29,14 +29,14 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
   };
 }
 
-export default function CityPage({ params }: CityPageProps) {
+export default async function CityPage({ params }: CityPageProps) {
   const city = getCityBySlug(params.slug);
 
   if (!city) {
     notFound();
   }
 
-  const localBusinesses = getBusinessesByCity(city.slug).slice(0, 3);
+  const localBusinesses = (await getBusinessesByCity(city.slug)).slice(0, 3);
 
   return (
     <>
