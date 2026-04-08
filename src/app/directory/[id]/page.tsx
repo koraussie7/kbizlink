@@ -8,6 +8,7 @@ import {
   getBusinessById,
   getRelatedBusinesses,
 } from "@/lib/db/queries/businesses";
+import { absoluteUrl, buildLocalBusinessJsonLd } from "@/lib/seo";
 
 interface DirectoryDetailPageProps {
   params: {
@@ -23,7 +24,7 @@ export async function generateMetadata({
 
   if (!business) {
     return {
-      title: "업체를 찾을 수 없습니다 | KBizLink",
+      title: "업체를 찾을 수 없습니다",
       description: "요청한 업체 상세 정보를 찾을 수 없습니다.",
     };
   }
@@ -33,6 +34,16 @@ export async function generateMetadata({
     description:
       business.descriptionKo ||
       "검증된 베트남 현지 파트너 정보를 KBizLink 디렉토리에서 확인하세요.",
+    alternates: {
+      canonical: absoluteUrl(`/directory/${business.id}`),
+    },
+    openGraph: {
+      title: `${business.nameKo} | 베트남 한국 업체 디렉토리`,
+      description:
+        business.descriptionKo ||
+        "검증된 베트남 현지 파트너 정보를 KBizLink 디렉토리에서 확인하세요.",
+      url: absoluteUrl(`/directory/${business.id}`),
+    },
   };
 }
 
@@ -62,9 +73,14 @@ export default async function DirectoryDetailPage({
     business.category,
     business.cities,
   );
+  const localBusinessJsonLd = buildLocalBusinessJsonLd(business);
 
   return (
     <section className="section-shell section-gap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
       <div className="max-w-[960px]">
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-gray-600)]">
           <Link
@@ -194,8 +210,7 @@ export default async function DirectoryDetailPage({
                   초기 상담
                 </p>
                 <p className="mt-2 text-[12px] leading-5 text-[var(--color-gray-600)]">
-                  진출 목적과 도시를 정리한 뒤 첫 상담에서 허가, 일정, 예산 범위를
-                  확인합니다.
+                  진출 목적과 도시를 정리한 뒤 첫 상담에서 허가, 일정, 예산 범위를 확인합니다.
                 </p>
               </div>
               <div className="rounded-[8px] border border-[var(--color-gray-100)] bg-[var(--color-paper)] p-4">
@@ -203,8 +218,7 @@ export default async function DirectoryDetailPage({
                   견적 비교
                 </p>
                 <p className="mt-2 text-[12px] leading-5 text-[var(--color-gray-600)]">
-                  서비스 범위와 월 유지비 포함 여부를 분리해서 비교하면 비용 판단이
-                  빨라집니다.
+                  서비스 범위와 월 유지비 포함 여부를 분리해서 비교하면 비용 판단이 빨라집니다.
                 </p>
               </div>
               <div className="rounded-[8px] border border-[var(--color-gray-100)] bg-[var(--color-paper)] p-4">
@@ -212,8 +226,7 @@ export default async function DirectoryDetailPage({
                   도시 검토
                 </p>
                 <p className="mt-2 text-[12px] leading-5 text-[var(--color-gray-600)]">
-                  지원 도시를 기준으로 호치민, 하노이, 다낭 허브 페이지와 함께
-                  검토하세요.
+                  지원 도시를 기준으로 호치민, 하노이, 다낭 허브 페이지와 함께 검토하세요.
                 </p>
               </div>
             </div>
@@ -267,8 +280,8 @@ export default async function DirectoryDetailPage({
           ) : (
             <div className="card-default p-6">
               <p className="text-[13px] leading-6 text-[var(--color-gray-600)]">
-                현재 함께 노출할 연관 업체가 없습니다. 등록 요청이 쌓이면 같은 분야
-                파트너를 더 정교하게 연결할 예정입니다.
+                현재 함께 노출할 연관 업체가 없습니다. 등록 요청이 쌓이면 같은 분야 파트너를
+                더 정교하게 연결할 예정입니다.
               </p>
             </div>
           )}
