@@ -110,3 +110,24 @@ export const indicatorsTable = pgTable("indicators", {
   changePct: decimal("change_pct", { precision: 5, scale: 2 }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 });
+
+export const businessSubmissionsTable = pgTable(
+  "business_submissions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    companyName: text("company_name").notNull(),
+    category: text("category").notNull(),
+    cities: text("cities").array().notNull(),
+    contactName: text("contact_name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone"),
+    website: text("website"),
+    message: text("message"),
+    status: text("status").default("new"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  },
+  (table) => ({
+    categoryIdx: index("idx_business_submissions_category").on(table.category),
+    statusIdx: index("idx_business_submissions_status").on(table.status),
+  }),
+);
