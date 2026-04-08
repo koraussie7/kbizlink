@@ -12,7 +12,11 @@
     "db:studio": "drizzle-kit studio",
     "db:apply": "node scripts/apply-migration.mjs",
     "db:seed": "node scripts/seed-businesses.mjs",
-    "db:seed:insight": "node scripts/seed-insight.mjs"
+    "db:seed:insight": "node scripts/seed-insight.mjs",
+    "bot:news": "tsx bots/crawler/news-crawler.ts",
+    "bot:news:dry": "tsx bots/crawler/news-crawler.ts --dry-run",
+    "bot:indicators": "tsx bots/crawler/exchange-rate.ts",
+    "bot:indicators:dry": "tsx bots/crawler/exchange-rate.ts --dry-run"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.2",
@@ -36,6 +40,7 @@
     "drizzle-kit": "^0.31.10",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
+    "tsx": "^4.21.0",
     "typescript": "^5.7.2"
   }
 }
