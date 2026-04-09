@@ -20,7 +20,7 @@ const categories: QuestionCategory[] = [
 ];
 
 const fieldClassName =
-  "h-11 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-3 text-[13px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
+  "h-12 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-white px-4 text-[16px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -29,7 +29,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-11 items-center justify-center rounded-[4px] bg-[var(--color-primary)] px-5 text-[13px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex h-12 items-center justify-center rounded-[4px] bg-[var(--color-primary)] px-5 text-[15px] font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "등록 중..." : "질문 등록"}
     </button>
@@ -40,12 +40,14 @@ export function AskForm() {
   const [state, formAction] = useFormState(submitQuestion, initialState);
 
   return (
-    <form action={formAction} className="card-default p-5">
-      <div className="grid gap-4">
+    <form action={formAction} className="card-default p-6">
+      <h2 className="text-[20px] font-bold text-[var(--color-ink)]">질문 남기기</h2>
+
+      <div className="mt-6 grid gap-5">
         <div>
           <label
             htmlFor="title"
-            className="mb-1 block text-[11px] font-semibold text-[var(--color-gray-600)]"
+            className="mb-2 block text-[14px] font-medium text-[var(--color-gray-600)]"
           >
             질문 제목
           </label>
@@ -53,15 +55,15 @@ export function AskForm() {
             id="title"
             name="title"
             className={fieldClassName}
-            placeholder="예: 호치민 법인 설립 시 초기 비용 범위가 궁금합니다."
+            placeholder="예: 호치민 법인설립 초기 비용 범위가 궁금합니다."
           />
         </div>
 
-        <div className="grid gap-4 md:grid-cols-[220px_minmax(0,1fr)]">
+        <div className="grid gap-5 md:grid-cols-[220px_minmax(0,1fr)]">
           <div>
             <label
               htmlFor="category"
-              className="mb-1 block text-[11px] font-semibold text-[var(--color-gray-600)]"
+              className="mb-2 block text-[14px] font-medium text-[var(--color-gray-600)]"
             >
               카테고리
             </label>
@@ -75,14 +77,14 @@ export function AskForm() {
           </div>
 
           <fieldset>
-            <legend className="mb-1 block text-[11px] font-semibold text-[var(--color-gray-600)]">
+            <legend className="mb-2 block text-[14px] font-medium text-[var(--color-gray-600)]">
               관련 도시
             </legend>
-            <div className="grid gap-2 rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] p-3 sm:grid-cols-2">
+            <div className="grid gap-2 rounded-[4px] border border-[var(--color-gray-200)] bg-white p-4 sm:grid-cols-2">
               {cities.map((city, index) => (
                 <label
                   key={city.slug}
-                  className="flex items-center gap-2 text-[12px] text-[var(--color-ink)]"
+                  className="flex items-center gap-2 text-[15px] text-[var(--color-ink)]"
                 >
                   <input
                     type="checkbox"
@@ -101,7 +103,7 @@ export function AskForm() {
         <div>
           <label
             htmlFor="content"
-            className="mb-1 block text-[11px] font-semibold text-[var(--color-gray-600)]"
+            className="mb-2 block text-[14px] font-medium text-[var(--color-gray-600)]"
           >
             질문 내용
           </label>
@@ -109,15 +111,15 @@ export function AskForm() {
             id="content"
             name="content"
             rows={5}
-            className="w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-3 py-3 text-[13px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]"
-            placeholder="업종, 도시, 예산, 체류 형태처럼 판단에 필요한 정보를 함께 적어 주세요."
+            className="w-full rounded-[4px] border border-[var(--color-gray-200)] bg-white px-4 py-3 text-[16px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]"
+            placeholder="업종, 예산, 체류 형태를 함께 적어 주세요."
           />
         </div>
       </div>
 
       {state.message ? (
         <p
-          className={`mt-4 text-[12px] ${
+          className={`mt-5 text-[15px] ${
             state.success ? "text-[var(--color-success)]" : "text-[var(--color-action)]"
           }`}
         >
@@ -125,7 +127,7 @@ export function AskForm() {
         </p>
       ) : null}
 
-      <div className="mt-5">
+      <div className="mt-6">
         <SubmitButton />
       </div>
     </form>

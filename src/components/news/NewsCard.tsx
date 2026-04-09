@@ -7,19 +7,6 @@ interface NewsCardProps {
   item: NewsItem;
 }
 
-function getCategoryLabel(category: NewsItem["category"]) {
-  switch (category) {
-    case "policy":
-      return "정책";
-    case "property":
-      return "부동산";
-    case "labor":
-      return "노동";
-    default:
-      return "비즈니스";
-  }
-}
-
 function getSourceLabel(source: NewsItem["source"]) {
   switch (source) {
     case "vnexpress":
@@ -45,55 +32,57 @@ function formatDate(date: Date | null) {
 
 export function NewsCard({ item }: NewsCardProps) {
   return (
-    <article className="card-default p-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-[3px] bg-[var(--color-blue-light)] px-2 py-[2px] text-[10px] font-semibold text-[var(--color-primary)]">
-          {getCategoryLabel(item.category)}
-        </span>
-        {item.isBreaking ? (
-          <span className="rounded-[3px] bg-[var(--color-red-light)] px-2 py-[2px] text-[10px] font-semibold text-[var(--color-action)]">
-            속보
-          </span>
-        ) : null}
-        {item.isBotGenerated ? (
-          <span className="rounded-[3px] bg-[var(--color-green-light)] px-2 py-[2px] text-[10px] font-semibold text-[var(--color-success)]">
-            AI 요약
-          </span>
-        ) : null}
-      </div>
+    <article className="card-default overflow-hidden">
+      <div className="grid md:grid-cols-[3px_minmax(0,1fr)]">
+        <div
+          className={item.isBreaking ? "bg-[var(--color-action)]" : "bg-[var(--color-gray-200)]"}
+        />
+        <div className="p-6">
+          <div className="flex flex-wrap items-center gap-2">
+            {item.cities.map((city) => (
+              <span
+                key={city}
+                className="rounded-full px-3 py-1 text-[14px] font-medium text-white"
+                style={{
+                  backgroundColor: getCityBySlug(city)?.color ?? "var(--color-primary)",
+                }}
+              >
+                {getCityBySlug(city)?.name ?? city}
+              </span>
+            ))}
+            {item.isBotGenerated ? (
+              <span className="rounded-full bg-[var(--color-green-light)] px-3 py-1 text-[14px] font-medium text-[var(--color-success)]">
+                AI 요약
+              </span>
+            ) : null}
+          </div>
 
-      <h3 className="mt-4 text-[16px] font-bold leading-6 text-[var(--color-ink)]">
-        {item.titleKo}
-      </h3>
+          <h3 className="mt-4 text-[20px] font-bold leading-8 text-[var(--color-ink)]">
+            {item.titleKo}
+          </h3>
 
-      <p className="mt-3 text-[13px] leading-6 text-[var(--color-gray-600)]">
-        {item.summaryKo}
-      </p>
+          <p className="mt-3 text-[16px] leading-7 text-[var(--color-gray-600)]">
+            {item.summaryKo}
+          </p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {item.cities.map((city) => (
-          <span key={city} className="kbl-pill">
-            {getCityBySlug(city)?.name ?? city}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[var(--color-gray-600)]">
-        <div className="flex items-center gap-2">
-          <span>{getSourceLabel(item.source)}</span>
-          <span className="h-1 w-1 rounded-full bg-[var(--color-gray-400)]" />
-          <span>{formatDate(item.publishedAt)}</span>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[14px] text-[var(--color-gray-600)]">
+            <div className="flex items-center gap-2">
+              <span>{getSourceLabel(item.source)}</span>
+              <span className="h-1 w-1 rounded-full bg-[var(--color-gray-400)]" />
+              <span>{formatDate(item.publishedAt)}</span>
+            </div>
+            {item.originalUrl ? (
+              <Link
+                href={item.originalUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[var(--color-primary)]"
+              >
+                원문 보기
+              </Link>
+            ) : null}
+          </div>
         </div>
-        {item.originalUrl ? (
-          <Link
-            href={item.originalUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-[var(--color-primary)]"
-          >
-            원문 보기
-          </Link>
-        ) : null}
       </div>
     </article>
   );

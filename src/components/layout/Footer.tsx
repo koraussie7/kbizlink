@@ -5,7 +5,7 @@ const menuLinks = [
   { href: "/property", label: "부동산" },
   { href: "/visa", label: "비자·체류" },
   { href: "/directory", label: "디렉토리" },
-  { href: "/insight", label: "뉴스" },
+  { href: "/insight", label: "인사이트" },
 ];
 
 const cityLinks = [

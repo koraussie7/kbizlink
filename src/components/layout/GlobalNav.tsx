@@ -22,7 +22,7 @@ const navItems = [
   { href: "/business", label: "법인설립" },
   { href: "/retire", label: "은퇴·이주" },
   { href: "/directory", label: "디렉토리" },
-  { href: "/insight", label: "뉴스" },
+  { href: "/insight", label: "인사이트" },
   { href: "/ask", label: "Q&A" },
 ];
 
@@ -36,7 +36,7 @@ export function GlobalNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-gray-100)] bg-white">
-      <div className="section-shell flex min-h-16 items-center justify-between gap-6">
+      <div className="section-shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="shrink-0">
           <span className="font-data text-[24px] font-extrabold tracking-[-0.5px]">
             <span className="text-[var(--color-primary)]">KBiz</span>

@@ -7,7 +7,7 @@ export interface CategoryItem {
 }
 
 export const businessCategories: CategoryItem[] = [
-  { slug: "법무", label: "법무", description: "법인 설립, 계약, 인허가" },
+  { slug: "법무", label: "법무", description: "법인설립, 계약, 인허가" },
   { slug: "회계", label: "회계", description: "세무, 회계감사, 급여" },
   { slug: "부동산", label: "부동산", description: "매입, 임대, 자산관리" },
   { slug: "물류", label: "물류", description: "통관, 창고, 배송" },

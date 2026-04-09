@@ -17,7 +17,7 @@ const submissionSchema = z.object({
     .trim()
     .optional()
     .refine((value) => !value || value.startsWith("http://") || value.startsWith("https://"), {
-      message: "웹사이트는 http:// 또는 https:// 로 시작해야 합니다.",
+      message: "웹사이트는 http:// 또는 https://로 시작해야 합니다.",
     }),
   message: z.string().trim().max(1000, "메시지는 1000자 이하로 입력해 주세요.").optional(),
 });

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ListingGrid } from "@/components/directory/ListingGrid";
 import { CityFilterTabs } from "@/components/layout/CityFilterTabs";
-import { getCityBySlug, cities } from "@/lib/constants/cities";
+import { cities, getCityBySlug } from "@/lib/constants/cities";
 import { getBusinessesByCity } from "@/lib/db/queries/businesses";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -25,14 +25,14 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
   }
 
   return {
-    title: `${city.name} 비즈니스 가이드`,
-    description: `${city.name} 법인설립, 부동산, 생활비 비교를 한 화면에서 정리한 도시 허브 페이지`,
+    title: `${city.name} 비즈니스 가이드 - KBizLink`,
+    description: `${city.name} 법인설립, 부동산, 생활비, 파트너 정보를 한 화면에서 정리합니다.`,
     alternates: {
       canonical: absoluteUrl(`/city/${city.slug}`),
     },
     openGraph: {
       title: `${city.name} 비즈니스 가이드 | KBizLink`,
-      description: `${city.name} 법인설립, 부동산, 생활비 비교를 한 화면에서 정리한 도시 허브 페이지`,
+      description: `${city.name} 법인설립, 부동산, 생활비, 파트너 정보를 한 화면에서 정리합니다.`,
       url: absoluteUrl(`/city/${city.slug}`),
     },
   };
@@ -52,48 +52,67 @@ export default async function CityPage({ params }: CityPageProps) {
       <CityFilterTabs activeCity={city.slug} />
 
       <section className="section-shell section-gap">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.2px] text-[var(--color-gray-600)]">
-              도시 허브
+        <div className="grid gap-8 border-b border-[var(--color-gray-100)] pb-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+          <div className="max-w-[760px]">
+            <p
+              className="font-data text-[14px] font-bold"
+              style={{ color: city.color }}
+            >
+              City Hub
             </p>
-            <h1 className="mt-3">{city.name}</h1>
-            <p className="mt-4 max-w-[760px] text-[13px] leading-6 text-[var(--color-gray-600)]">
+            <h1 className="mt-4">{city.name}</h1>
+            <p className="mt-4 text-[20px] leading-8 text-[var(--color-gray-600)]">
               {city.summary}
             </p>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {city.stats.map((stat) => (
-                <div key={stat.label} className="card-default p-5">
-                  <p className="text-[11px] text-[var(--color-gray-600)]">{stat.label}</p>
-                  <p className="font-data mt-2 text-[20px] font-extrabold text-[var(--color-ink)]">
-                    {stat.value}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
 
-          <aside className="card-default h-fit p-5">
-            <p className="text-[11px] font-semibold text-[var(--color-primary)]">빠른 판단</p>
-            <ul className="mt-3 grid gap-3 text-[13px] leading-6 text-[var(--color-gray-600)]">
-              <li>{city.name} 비교를 시작할 때는 먼저 비용 구조와 투자 회수 속도를 함께 보세요.</li>
-              <li>법인설립, 부동산, 생활비 세 축을 같이 검토해야 도시 선택이 더 정확해집니다.</li>
-              <li>도시별 검토 뒤에는 시뮬레이터와 디렉토리 파트너를 연결해 실행 계획으로 넘길 수 있습니다.</li>
-            </ul>
+          <aside className="card-default p-6">
+            <dl className="grid gap-4">
+              <div className="flex items-end justify-between gap-4">
+                <dt className="text-[14px] text-[var(--color-gray-600)]">추천 파트너</dt>
+                <dd className="stat-value">{localBusinesses.length}</dd>
+              </div>
+              <div className="flex items-end justify-between gap-4">
+                <dt className="text-[14px] text-[var(--color-gray-600)]">대표 컬러</dt>
+                <dd
+                  className="font-data text-[24px] font-extrabold"
+                  style={{ color: city.color }}
+                >
+                  {city.emoji}
+                </dd>
+              </div>
+            </dl>
           </aside>
         </div>
 
-        <div className="mt-10">
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <h2 className="text-[16px] font-bold text-[var(--color-ink)]">
-              {city.name} 추천 파트너
-            </h2>
-            <span className="text-[11px] text-[var(--color-gray-600)]">
-              Phase 3 디렉토리 연동
-            </span>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {city.stats.map((stat) => (
+            <article key={stat.label} className="card-default p-6">
+              <p className="text-[14px] text-[var(--color-gray-600)]">{stat.label}</p>
+              <p className="stat-value mt-3">{stat.value}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div>
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <h2>추천 업체</h2>
+              <span className="text-[14px] text-[var(--color-gray-600)]">
+                {city.name} 기준
+              </span>
+            </div>
+            <ListingGrid items={localBusinesses} />
           </div>
-          <ListingGrid items={localBusinesses} />
+
+          <aside className="card-default h-fit p-6">
+            <h2 className="text-[20px] font-bold text-[var(--color-ink)]">빠른 확인</h2>
+            <ul className="mt-4 grid gap-3 text-[16px] leading-7 text-[var(--color-gray-600)]">
+              <li>법인설립 비용과 사무실 임대를 먼저 봅니다.</li>
+              <li>생활비와 수익률 차이를 같이 봅니다.</li>
+              <li>도시별 파트너 목록으로 바로 연결합니다.</li>
+            </ul>
+          </aside>
         </div>
       </section>
     </>

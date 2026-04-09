@@ -13,7 +13,7 @@ interface DirectoryExplorerProps {
 }
 
 const fieldClassName =
-  "h-11 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-3 text-[13px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
+  "h-12 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-4 text-[16px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
 
 export function DirectoryExplorer({
   items,
@@ -33,14 +33,14 @@ export function DirectoryExplorer({
   });
 
   return (
-    <div className="grid gap-5">
-      <section className="card-default p-5">
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_220px] xl:items-start">
+    <div className="grid gap-6">
+      <section className="card-default p-6">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_240px] xl:items-start">
           <div>
-            <p className="text-[11px] font-semibold text-[var(--color-gray-600)]">
-              카테고리 필터
+            <p className="text-[14px] font-medium text-[var(--color-gray-600)]">
+              카테고리
             </p>
-            <div className="mt-3">
+            <div className="mt-4">
               <CategoryFilter
                 activeCategory={activeCategory}
                 onChange={setActiveCategory}
@@ -50,8 +50,8 @@ export function DirectoryExplorer({
           </div>
 
           <label className="grid gap-2">
-            <span className="text-[11px] font-semibold text-[var(--color-gray-600)]">
-              도시 필터
+            <span className="text-[14px] font-medium text-[var(--color-gray-600)]">
+              도시
             </span>
             <select
               value={activeCity}

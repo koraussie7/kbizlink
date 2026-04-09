@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | KBizLink",
   },
   description:
-    "법인설립, 부동산, 비자, 은퇴 이주를 데이터 기반으로 비교하는 베트남 비즈니스 인텔리전스 플랫폼",
+    "법인설립, 부동산, 비자, 은퇴 이주 데이터를 기준으로 베트남 진출 정보를 비교합니다.",
   keywords: [
     "베트남 법인설립",
     "베트남 부동산",
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     siteName: "KBizLink",
     title: "KBizLink | 베트남 비즈니스 의사결정 플랫폼",
     description:
-      "법인설립, 부동산, 비자, 은퇴 이주를 데이터 기반으로 비교하는 베트남 비즈니스 인텔리전스 플랫폼",
+      "법인설립, 부동산, 비자, 은퇴 이주 데이터를 기준으로 베트남 진출 정보를 비교합니다.",
   },
   twitter: {
     card: "summary_large_image",
     title: "KBizLink | 베트남 비즈니스 의사결정 플랫폼",
     description:
-      "법인설립, 부동산, 비자, 은퇴 이주를 데이터 기반으로 비교하는 베트남 비즈니스 인텔리전스 플랫폼",
+      "법인설립, 부동산, 비자, 은퇴 이주 데이터를 기준으로 베트남 진출 정보를 비교합니다.",
   },
   category: "business",
 };

@@ -17,7 +17,7 @@ const housingOptions: { value: HousingStyle; label: string }[] = [
 ];
 
 const fieldClassName =
-  "h-11 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-3 text-[13px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
+  "h-12 w-full rounded-[4px] border border-[var(--color-gray-200)] bg-[var(--color-gray-100)] px-4 text-[16px] text-[var(--color-ink)] outline-none transition-colors duration-150 focus:border-[var(--color-primary)]";
 
 export function LivingCostSim() {
   const [city, setCity] = useState<CitySlug>("danang");
@@ -38,18 +38,18 @@ export function LivingCostSim() {
   ];
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
       <section className="card-default p-6">
-        <div className="border-b border-[var(--color-gray-100)] pb-4">
-          <p className="text-[11px] font-semibold text-[var(--color-primary)]">
-            입력 조건
-          </p>
-          <h2 className="mt-2 text-[22px]">생활비 비교기</h2>
-        </div>
+        <p className="font-data text-[14px] font-bold text-[var(--color-primary)]">
+          Input
+        </p>
+        <h2 className="mt-3 text-[20px] font-bold text-[var(--color-ink)]">
+          생활 조건
+        </h2>
 
-        <div className="mt-5 grid gap-4">
+        <div className="mt-6 grid gap-4">
           <label className="grid gap-2">
-            <span className="text-[11px] font-semibold text-[var(--color-gray-600)]">
+            <span className="text-[14px] font-medium text-[var(--color-gray-600)]">
               도시
             </span>
             <select
@@ -66,7 +66,7 @@ export function LivingCostSim() {
           </label>
 
           <label className="grid gap-2">
-            <span className="text-[11px] font-semibold text-[var(--color-gray-600)]">
+            <span className="text-[14px] font-medium text-[var(--color-gray-600)]">
               가구원 수
             </span>
             <Input
@@ -77,12 +77,11 @@ export function LivingCostSim() {
               onChange={(event) =>
                 setHouseholdSize(Number(event.target.value) || 1)
               }
-              className="h-11"
             />
           </label>
 
           <label className="grid gap-2">
-            <span className="text-[11px] font-semibold text-[var(--color-gray-600)]">
+            <span className="text-[14px] font-medium text-[var(--color-gray-600)]">
               주거 형태
             </span>
             <select
@@ -104,14 +103,11 @@ export function LivingCostSim() {
 
       <section className="grid gap-4">
         <div className="rounded-[8px] border border-[#b8d4fe] bg-[var(--color-blue-light)] p-6">
-          <p className="text-[11px] font-semibold text-[var(--color-primary)]">
+          <p className="text-[14px] font-medium text-[var(--color-primary)]">
             예상 월 생활비
           </p>
-          <p className="font-data mt-2 text-[30px] font-extrabold text-[var(--color-ink)]">
+          <p className="font-data mt-3 text-[32px] font-extrabold leading-[1.1] text-[var(--color-ink)]">
             {formatUsd(result.total)}
-          </p>
-          <p className="mt-3 text-[13px] leading-6 text-[var(--color-gray-600)]">
-            주거, 식비, 교통, 의료, 여가를 포함한 월 기준 추정치입니다.
           </p>
         </div>
 
@@ -119,19 +115,19 @@ export function LivingCostSim() {
           {costRows.map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-100)] px-5 py-4 first:border-t-0"
+              className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-100)] px-6 py-5 first:border-t-0"
             >
-              <span className="text-[13px] text-[var(--color-gray-600)]">{item.label}</span>
-              <span className="font-data text-[18px] font-extrabold text-[var(--color-ink)]">
+              <span className="text-[15px] text-[var(--color-gray-600)]">{item.label}</span>
+              <span className="font-data text-[28px] font-extrabold leading-[1.1] text-[var(--color-ink)]">
                 {formatUsd(item.value)}
               </span>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-100)] bg-[var(--color-paper)] px-5 py-4">
-            <span className="text-[13px] font-semibold text-[var(--color-ink)]">
-              연 환산 비용
+          <div className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-100)] bg-[var(--color-paper)] px-6 py-5">
+            <span className="text-[15px] font-semibold text-[var(--color-ink)]">
+              연간 합계
             </span>
-            <span className="font-data text-[20px] font-extrabold text-[var(--color-ink)]">
+            <span className="font-data text-[28px] font-extrabold leading-[1.1] text-[var(--color-ink)]">
               {formatUsd(result.total * 12)}
             </span>
           </div>
