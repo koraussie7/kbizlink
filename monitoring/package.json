@@ -1,0 +1,13 @@
+{
+  "name": "kbizlink-monitoring",
+  "private": true,
+  "description": "Entity monitoring pipeline for KBizLink AEO platform (Google Places diff/decay detection)",
+  "type": "module",
+  "scripts": {
+    "daily": "node --env-file=.env jobs/daily-check.ts",
+    "resolve-places": "node --env-file=.env jobs/resolve-place-ids.ts"
+  },
+  "dependencies": {
+    "postgres": "^3.4.9"
+  }
+}
