@@ -13,9 +13,18 @@ const envPath = path.join(rootDir, ".env.local");
 let databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
-  const envText = await readFile(envPath, "utf8");
-  const match = envText.match(/^DATABASE_URL=(.+)$/m);
-  databaseUrl = match?.[1];
+  for (const envFile of [".env.local", ".env"]) {
+    try {
+      const envText = await readFile(path.join(rootDir, envFile), "utf8");
+      const match = envText.match(/^DATABASE_URL=(.+)$/m);
+      if (match?.[1]) {
+        databaseUrl = match[1];
+        break;
+      }
+    } catch {
+      // ignore missing file
+    }
+  }
 }
 
 if (!databaseUrl) {

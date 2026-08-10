@@ -1,0 +1,375 @@
+[
+  {
+    "entity_id": "my_han_quoc_restaurant",
+    "google_place_id": "",
+    "name": {
+      "ko": "마이한국 레스토랑",
+      "en": "My Han Quoc Restaurant"
+    },
+    "category": {
+      "primary": "한식",
+      "sub": "BBQ"
+    },
+    "location": {
+      "address_full": "56 Tran Bach Dang, Bac My An, Ngu Hanh Son, Da Nang",
+      "address_short": "미케비치 Tran Bach Dang 거리",
+      "landmarks": ["미케비치", "Bac My An 지역"],
+      "distance_from_my_khe": "도보 7분",
+      "coordinates": {
+        "lat": 16.0544,
+        "lng": 108.2442
+      }
+    },
+    "contact": {
+      "phone": "+84-236-1234567",
+      "instagram": "",
+      "kakao": ""
+    },
+    "operating_hours": {
+      "regular": {
+        "mon": "11:00-22:00",
+        "tue": "11:00-22:00",
+        "wed": "11:00-22:00",
+        "thu": "11:00-22:00",
+        "fri": "11:00-22:00",
+        "sat": "11:00-22:00",
+        "sun": "11:00-22:00"
+      },
+      "last_order": "21:00",
+      "closed_days": []
+    },
+    "pricing": {
+      "average_per_person": "15-25 USD",
+      "price_range": "$$$",
+      "signature_dishes_price": [
+        { "menu": "삼겹살 (1인분)", "price": "180,000 VND" },
+        { "menu": "된장찌개", "price": "80,000 VND" }
+      ]
+    },
+    "menu": {
+      "signature": ["삼겹살", "된장찌개", "냉면"]
+    },
+    "korean_friendly": {
+      "korean_speaking_staff": true,
+      "korean_menu_available": true,
+      "korean_owned_or_chef": true
+    },
+    "ambiance": {
+      "kid_friendly": true,
+      "group_friendly": true,
+      "seating_capacity": "40석"
+    },
+    "reviews_summary": {
+      "rating_avg": 4.3,
+      "review_count_total": 156
+    },
+    "nearby_attractions": [
+      { "name": "미케비치", "distance": "도보 7분" },
+      { "name": "한시장", "distance": "차량 15분" }
+    ],
+    "metadata": {
+      "confidence_score": 0.85,
+      "ai_citation_ready": true,
+      "last_updated": "2025-01-15"
+    }
+  },
+  {
+    "entity_id": "seoul_kitchen_danang",
+    "google_place_id": "",
+    "name": {
+      "ko": "서울 키친",
+      "en": "Seoul Kitchen"
+    },
+    "category": {
+      "primary": "한식",
+      "sub": "백반"
+    },
+    "location": {
+      "address_full": "12 Vo Nguyen Giap, My Khe, Son Tra, Da Nang",
+      "address_short": "미케비치 해변도로",
+      "landmarks": ["미케비치", "한강 리조트"],
+      "distance_from_my_khe": "도보 3분",
+      "coordinates": {
+        "lat": 16.0602,
+        "lng": 108.2478
+      }
+    },
+    "contact": {
+      "phone": "+84-236-7654321",
+      "instagram": "",
+      "kakao": ""
+    },
+    "operating_hours": {
+      "regular": {
+        "mon": "10:30-21:30",
+        "tue": "10:30-21:30",
+        "wed": "10:30-21:30",
+        "thu": "10:30-21:30",
+        "fri": "10:30-22:00",
+        "sat": "10:30-22:00",
+        "sun": "10:30-21:30"
+      },
+      "last_order": "20:30",
+      "closed_days": []
+    },
+    "pricing": {
+      "average_per_person": "10-18 USD",
+      "price_range": "$$",
+      "signature_dishes_price": [
+        { "menu": "비빔밥", "price": "90,000 VND" },
+        { "menu": "김치찌개", "price": "120,000 VND" }
+      ]
+    },
+    "menu": {
+      "signature": ["비빔밥", "김치찌개", "제육볶음", "순두부찌개"]
+    },
+    "korean_friendly": {
+      "korean_speaking_staff": true,
+      "korean_menu_available": true,
+      "korean_owned_or_chef": false
+    },
+    "ambiance": {
+      "kid_friendly": true,
+      "group_friendly": true,
+      "seating_capacity": "50석"
+    },
+    "reviews_summary": {
+      "rating_avg": 4.5,
+      "review_count_total": 234
+    },
+    "nearby_attractions": [
+      { "name": "미케비치", "distance": "도보 3분" },
+      { "name": "Han River 리조트", "distance": "도보 5분" }
+    ],
+    "metadata": {
+      "confidence_score": 0.9,
+      "ai_citation_ready": true,
+      "last_updated": "2025-01-15"
+    }
+  },
+  {
+    "entity_id": "korean_bbq_house_my_khe",
+    "google_place_id": "",
+    "name": {
+      "ko": "코리안 BBQ 하우스",
+      "en": "Korean BBQ House My Khe"
+    },
+    "category": {
+      "primary": "한식",
+      "sub": "BBQ"
+    },
+    "location": {
+      "address_full": "78 Ho Nghinh, Phuoc My, Son Tra, Da Nang",
+      "address_short": "Ho Nghinh 해변도로",
+      "landmarks": ["미케비치", "Phuoc My 지역"],
+      "distance_from_my_khe": "도보 10분",
+      "coordinates": {
+        "lat": 16.0618,
+        "lng": 108.2493
+      }
+    },
+    "contact": {
+      "phone": "+84-236-9876543",
+      "instagram": "",
+      "kakao": ""
+    },
+    "operating_hours": {
+      "regular": {
+        "mon": "17:00-23:00",
+        "tue": "17:00-23:00",
+        "wed": "17:00-23:00",
+        "thu": "17:00-23:00",
+        "fri": "17:00-24:00",
+        "sat": "17:00-24:00",
+        "sun": "17:00-23:00"
+      },
+      "last_order": "22:00",
+      "closed_days": []
+    },
+    "pricing": {
+      "average_per_person": "20-35 USD",
+      "price_range": "$$$$",
+      "signature_dishes_price": [
+        { "menu": "한우 갈비살", "price": "350,000 VND" },
+        { "menu": "생삼겹살", "price": "220,000 VND" }
+      ]
+    },
+    "menu": {
+      "signature": ["한우 갈비살", "생삼겹살", "차돌박이", "항정살"]
+    },
+    "korean_friendly": {
+      "korean_speaking_staff": false,
+      "korean_menu_available": true,
+      "korean_owned_or_chef": false
+    },
+    "ambiance": {
+      "kid_friendly": false,
+      "group_friendly": true,
+      "seating_capacity": "35석",
+      "private_room": true
+    },
+    "reviews_summary": {
+      "rating_avg": 4.4,
+      "review_count_total": 89
+    },
+    "nearby_attractions": [
+      { "name": "미케비치", "distance": "도보 10분" },
+      { "name": "Bac My An 시장", "distance": "도보 8분" }
+    ],
+    "metadata": {
+      "confidence_score": 0.78,
+      "ai_citation_ready": true,
+      "last_updated": "2025-01-15"
+    }
+  },
+  {
+    "entity_id": "gimbap_chingu_da_nang",
+    "google_place_id": "",
+    "name": {
+      "ko": "김밥친구 다낭",
+      "en": "Gimbap Chingu Da Nang"
+    },
+    "category": {
+      "primary": "한식",
+      "sub": "분식"
+    },
+    "location": {
+      "address_full": "23 Le Quang Dao, My Khe, Ngu Hanh Son, Da Nang",
+      "address_short": "Le Quang Dao 거리",
+      "landmarks": ["미케비치", "My Khe 지역"],
+      "distance_from_my_khe": "도보 12분",
+      "coordinates": {
+        "lat": 16.0489,
+        "lng": 108.2411
+      }
+    },
+    "contact": {
+      "phone": "+84-236-5551234",
+      "instagram": "",
+      "kakao": ""
+    },
+    "operating_hours": {
+      "regular": {
+        "mon": "08:00-20:00",
+        "tue": "08:00-20:00",
+        "wed": "08:00-20:00",
+        "thu": "08:00-20:00",
+        "fri": "08:00-20:00",
+        "sat": "09:00-21:00",
+        "sun": "09:00-21:00"
+      },
+      "last_order": "19:30",
+      "closed_days": []
+    },
+    "pricing": {
+      "average_per_person": "5-12 USD",
+      "price_range": "$",
+      "signature_dishes_price": [
+        { "menu": "참치김밥", "price": "35,000 VND" },
+        { "menu": "떡볶이", "price": "50,000 VND" },
+        { "menu": "라면", "price": "45,000 VND" }
+      ]
+    },
+    "menu": {
+      "signature": ["참치김밥", "떡볶이", "라면", "돈까스", "우동"]
+    },
+    "korean_friendly": {
+      "korean_speaking_staff": true,
+      "korean_menu_available": true,
+      "korean_owned_or_chef": true
+    },
+    "ambiance": {
+      "kid_friendly": true,
+      "group_friendly": false,
+      "seating_capacity": "25석"
+    },
+    "reviews_summary": {
+      "rating_avg": 4.6,
+      "review_count_total": 312
+    },
+    "nearby_attractions": [
+      { "name": "미케비치", "distance": "도보 12분" },
+      { "name": "Bac My An 시장", "distance": "도보 5분" }
+    ],
+    "metadata": {
+      "confidence_score": 0.88,
+      "ai_citation_ready": true,
+      "last_updated": "2025-01-15"
+    }
+  },
+  {
+    "entity_id": "hansang_korean_food",
+    "google_place_id": "",
+    "name": {
+      "ko": "한상 한국음식",
+      "en": "Hansang Korean Food"
+    },
+    "category": {
+      "primary": "한식",
+      "sub": "백반"
+    },
+    "location": {
+      "address_full": "45 Tran Hung Dao, Bac My An, Ngu Hanh Son, Da Nang",
+      "address_short": "Tran Hung Dao 거리",
+      "landmarks": ["미케비치", "한강 리조트"],
+      "distance_from_my_khe": "도보 15분",
+      "coordinates": {
+        "lat": 16.0501,
+        "lng": 108.2398
+      }
+    },
+    "contact": {
+      "phone": "+84-236-3334455",
+      "instagram": "",
+      "kakao": ""
+    },
+    "operating_hours": {
+      "regular": {
+        "mon": "11:00-21:00",
+        "tue": "11:00-21:00",
+        "wed": "Closed",
+        "thu": "11:00-21:00",
+        "fri": "11:00-22:00",
+        "sat": "11:00-22:00",
+        "sun": "11:00-21:00"
+      },
+      "last_order": "20:30",
+      "closed_days": ["매주 수요일"]
+    },
+    "pricing": {
+      "average_per_person": "12-20 USD",
+      "price_range": "$$",
+      "signature_dishes_price": [
+        { "menu": "한상 정식", "price": "150,000 VND" },
+        { "menu": "갈비탕", "price": "180,000 VND" }
+      ]
+    },
+    "menu": {
+      "signature": ["한상 정식", "갈비탕", "순두부찌개", "제육볶음"]
+    },
+    "korean_friendly": {
+      "korean_speaking_staff": true,
+      "korean_menu_available": true,
+      "korean_owned_or_chef": false
+    },
+    "ambiance": {
+      "kid_friendly": true,
+      "group_friendly": true,
+      "seating_capacity": "60석",
+      "private_room": true
+    },
+    "reviews_summary": {
+      "rating_avg": 4.2,
+      "review_count_total": 178
+    },
+    "nearby_attractions": [
+      { "name": "미케비치", "distance": "도보 15분" },
+      { "name": "한시장", "distance": "차량 10분" }
+    ],
+    "metadata": {
+      "confidence_score": 0.82,
+      "ai_citation_ready": true,
+      "last_updated": "2025-01-15"
+    }
+  }
+]

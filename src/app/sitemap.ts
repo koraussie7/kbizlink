@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 
+import { comparisonScenarios } from "@/lib/comparison";
 import { cities } from "@/lib/constants/cities";
 import { getBusinessListings } from "@/lib/db/queries/businesses";
+import { getRestaurants } from "@/lib/db/queries/restaurants";
+import { restaurantAbsoluteUrl } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/seo";
 
 const staticRoutes = [
@@ -17,6 +20,7 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const businesses = await getBusinessListings();
+  const restaurants = await getRestaurants();
   const lastModified = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
@@ -40,5 +44,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...cityEntries, ...businessEntries];
+  const restaurantListEntry: MetadataRoute.Sitemap = [
+    {
+      url: restaurantAbsoluteUrl("/restaurants"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: restaurantAbsoluteUrl("/compare"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
+
+  const compareEntries: MetadataRoute.Sitemap = comparisonScenarios.map(
+    (scenario) => ({
+      url: restaurantAbsoluteUrl(`/compare/${scenario.slug}`),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }),
+  );
+
+  const restaurantEntries: MetadataRoute.Sitemap = restaurants.map((restaurant) => ({
+    url: restaurantAbsoluteUrl(`/restaurants/${restaurant.slug}`),
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticEntries,
+    ...cityEntries,
+    ...businessEntries,
+    ...restaurantListEntry,
+    ...compareEntries,
+    ...restaurantEntries,
+  ];
 }

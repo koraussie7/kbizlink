@@ -17,6 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
+  { href: "/restaurants", label: "다낭 맛집" },
   { href: "/visa", label: "비자·체류" },
   { href: "/property", label: "부동산" },
   { href: "/business", label: "법인설립" },
@@ -65,6 +66,11 @@ export function GlobalNav() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <Button asChild variant="outline">
+            <a href="https://fx2.privseai.com" target="_blank" rel="noopener noreferrer">
+              환율
+            </a>
+          </Button>
+          <Button asChild variant="outline">
             <Link href="/admin/questions">로그인</Link>
           </Button>
           <Button asChild variant="primary">
@@ -109,6 +115,11 @@ export function GlobalNav() {
               </div>
 
               <div className="mt-6 flex flex-col gap-3 border-t border-[var(--color-gray-100)] pt-5">
+                <Button asChild variant="outline">
+                  <a href="https://fx2.privseai.com" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                    환율
+                  </a>
+                </Button>
                 <Button asChild variant="outline">
                   <Link href="/admin/questions" onClick={() => setOpen(false)}>
                     로그인
